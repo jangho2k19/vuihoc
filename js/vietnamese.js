@@ -301,6 +301,7 @@ class VietnameseApp {
         const total = this.getReadingStories().length;
         this.currentStoryIndex = (this.currentStoryIndex - 1 + total) % total;
         this.currentStoryQuestionIndex = 0;
+        this.renderStoryChips();
         this.renderStoryView();
       });
     }
@@ -310,6 +311,7 @@ class VietnameseApp {
         const total = this.getReadingStories().length;
         this.currentStoryIndex = (this.currentStoryIndex + 1) % total;
         this.currentStoryQuestionIndex = 0;
+        this.renderStoryChips();
         this.renderStoryView();
       });
     }
@@ -1090,14 +1092,14 @@ class VietnameseApp {
           },
           {
             q: 'Khi trời mưa to, Sóc Nâu đã mang thức ăn gì sang cho Thỏ Trắng?',
-            options: ['Một củ cà rốt to và hạt dẻ', 'Chiếc bánh kẹo ngọt', 'Một chùm quả dại'],
-            correct: 0,
+            options: ['Một chùm quả dại', 'Một củ cà rốt to và hạt dẻ', 'Chiếc bánh kẹo ngọt'],
+            correct: 1,
             explain: 'Chính xác! Sóc Nâu mang củ cà rốt và hạt dẻ sang chia sẻ với bạn Thỏ!'
           },
           {
             q: 'Câu chuyện khuyên các bé điều gì?',
-            options: ['Biết yêu thương và chia sẻ với bạn bè khi gặp khó khăn', 'Thích trời mưa to để ở nhà', 'Chỉ chơi một mình trong rừng'],
-            correct: 0,
+            options: ['Chỉ chơi một mình trong rừng', 'Thích trời mưa to để ở nhà', 'Biết yêu thương và chia sẻ với bạn bè khi gặp khó khăn'],
+            correct: 2,
             explain: 'Bé thật thông minh! Bạn bè phải biết quan tâm, sẻ chia và giúp đỡ lẫn nhau!'
           }
         ]
@@ -1123,8 +1125,8 @@ class VietnameseApp {
         questions: [
           {
             q: 'Khi thấy bà ngoại bị mệt, bạn Mai đã làm gì?',
-            options: ['Hái bông hoa cúc vàng rực rỡ tặng bà', 'Bật ti vi xem hoạt hình', 'Ngồi khóc nhè một mình'],
-            correct: 0,
+            options: ['Bật ti vi xem hoạt hình', 'Hái bông hoa cúc vàng rực rỡ tặng bà', 'Ngồi khóc nhè một mình'],
+            correct: 1,
             explain: 'Tuyệt vời! Mai rất hiếu thảo, hái hoa cúc thơm ngát để làm bà vui!'
           },
           {
@@ -1135,8 +1137,8 @@ class VietnameseApp {
           },
           {
             q: 'Qua câu chuyện, bé học tập được đức tính gì ở bạn Mai?',
-            options: ['Lòng hiếu thảo, biết chăm sóc và yêu thương ông bà', 'Thích hái hoa trong vườn', 'Dậy thật sớm để chơi đùa'],
-            correct: 0,
+            options: ['Thích hái hoa trong vườn', 'Dậy thật sớm để chơi đùa', 'Lòng hiếu thảo, biết chăm sóc và yêu thương ông bà'],
+            correct: 2,
             explain: 'Chính xác! Bé ngoan luôn biết quan tâm, chăm sóc ông bà và cha mẹ!'
           }
         ]
@@ -1162,8 +1164,8 @@ class VietnameseApp {
         questions: [
           {
             q: 'Vì sao bạn Thỏ lại bị thua trong cuộc thi chạy?',
-            options: ['Vì Thỏ chủ quan, kiêu ngạo và nằm ngủ quên', 'Vì Thỏ bị đau chân', 'Vì đường chạy quá xa'],
-            correct: 0,
+            options: ['Vì Thỏ bị đau chân', 'Vì đường chạy quá xa', 'Vì Thỏ chủ quan, kiêu ngạo và nằm ngủ quên'],
+            correct: 2,
             explain: 'Đúng rồi! Thỏ cậy chạy nhanh nên chủ quan, ngủ quên dưới gốc cây!'
           },
           {
@@ -1174,8 +1176,8 @@ class VietnameseApp {
           },
           {
             q: 'Bài học ý nghĩa nhất từ câu chuyện là gì?',
-            options: ['Kiên trì nhẫn nại sẽ thành công, không được kiêu căng', 'Chạy nhanh là giỏi nhất', 'Nên ngủ dưới gốc cây'],
-            correct: 0,
+            options: ['Chạy nhanh là giỏi nhất', 'Kiên trì nhẫn nại sẽ thành công, không được kiêu căng', 'Nên ngủ dưới gốc cây'],
+            correct: 1,
             explain: 'Hoan hô bé! Dù làm việc gì, kiên trì và khiêm tốn luôn đem lại kết quả tốt đẹp!'
           }
         ]
@@ -1207,14 +1209,14 @@ class VietnameseApp {
           },
           {
             q: 'Cô giáo đón các em học sinh với nét mặt như thế nào?',
-            options: ['Với nụ cười dịu hiền và ánh mắt trìu mến', 'Nghiêm nghị không cười', 'Đang vội vã đi chấm bài'],
-            correct: 0,
+            options: ['Nghiêm nghị không cười', 'Đang vội vã đi chấm bài', 'Với nụ cười dịu hiền và ánh mắt trìu mến'],
+            correct: 2,
             explain: 'Chính xác! Cô giáo lớp một hiền như người mẹ thứ hai của bé vậy!'
           },
           {
             q: 'Mỗi ngày đến trường mang lại cảm xúc gì cho bé?',
-            options: ['Tràn ngập niềm vui, tình bạn và nhiều kiến thức bổ ích', 'Bé cảm thấy buồn ngủ', 'Bé muốn về nhà ngay'],
-            correct: 0,
+            options: ['Bé cảm thấy buồn ngủ', 'Tràn ngập niềm vui, tình bạn và nhiều kiến thức bổ ích', 'Bé muốn về nhà ngay'],
+            correct: 1,
             explain: 'Tuyệt vời! Mỗi ngày đến trường là một ngày vui của các bé lớp một!'
           }
         ]
@@ -1240,8 +1242,8 @@ class VietnameseApp {
         questions: [
           {
             q: 'Những chú gà con mới nở trông giống như vật gì?',
-            options: ['Như những cục bông tròn xoe vàng óng ả', 'Như những chiếc lá khô', 'Như những viên bi lăn'],
-            correct: 0,
+            options: ['Như những chiếc lá khô', 'Như những viên bi lăn', 'Như những cục bông tròn xoe vàng óng ả'],
+            correct: 2,
             explain: 'Đúng rồi bé ơi! Lông gà con vàng óng như những cục bông nhỏ xíu!'
           },
           {
@@ -1252,9 +1254,529 @@ class VietnameseApp {
           },
           {
             q: 'Tiếng kêu líu ríu của đàn gà con thể hiện điều gì?',
-            options: ['Đàn gà vui vẻ, quấn quýt bên chân bé', 'Đàn gà đang giận dữ', 'Đàn gà sợ hãi'],
-            correct: 0,
+            options: ['Đàn gà đang giận dữ', 'Đàn gà vui vẻ, quấn quýt bên chân bé', 'Đàn gà sợ hãi'],
+            correct: 1,
             explain: 'Hoan hô bé! Đàn gà con rất vui và cảm ơn bé đã cho chúng ăn no!'
+          }
+        ]
+      },
+      {
+        id: 'chu_be_chan_cuu',
+        title: '🐑 Chú Bé Chăn Cừu',
+        topic: '🤝 Thật Thà & Lòng Trung Thực',
+        icon: '🐑',
+        paragraphs: [
+          [
+            'Có một chú bé chăn cừu bên sườn đồi xanh ngát.',
+            'Vì buồn chán, chú thường hét to: "Sói đến! Cứu tôi với!" để trêu chọc mọi người.'
+          ],
+          [
+            'Dân làng vội vã chạy lên cứu nhưng nhận ra mình bị lừa nên rất tức giận.',
+            'Một buổi chiều nọ, một con sói hung dữ từ trong rừng rậm lao đến bắt cừu thật.'
+          ],
+          [
+            'Chú bé gào khóc cầu cứu, nhưng chẳng còn ai tin lời chú nữa.',
+            'Mất đi đàn cừu, chú bé hối hận và tự nhủ từ nay phải luôn trung thực, không bao giờ nói dối.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Vì sao dân làng tức giận với chú bé chăn cừu?',
+            options: [
+              'Vì chú bé lười biếng không chịu thả cừu',
+              'Vì chú bé hay nói dối có sói để trêu chọc mọi người',
+              'Vì chú bé làm mất quần áo'
+            ],
+            correct: 1,
+            explain: 'Chính xác! Chú bé nói dối nhiều lần làm dân làng mất lòng tin!'
+          },
+          {
+            q: 'Khi chó sói hung dữ đến thật, điều gì đã xảy ra?',
+            options: [
+              'Không ai chạy lên cứu vì tưởng chú bé lại nói dối',
+              'Dân làng mang theo gậy gộc lên đuổi sói',
+              'Đàn cừu tự đuổi chó sói đi'
+            ],
+            correct: 0,
+            explain: 'Đúng rồi bé ơi! Vì quen nói dối nên lúc gặp nguy hiểm thật không ai tin chú nữa!'
+          },
+          {
+            q: 'Câu chuyện chú bé chăn cừu dạy chúng ta điều gì?',
+            options: [
+              'Phải biết chăn cừu thật giỏi',
+              'Nên chạy thật nhanh lên đồi',
+              'Phải luôn trung thực và thật thà, không được nói dối'
+            ],
+            correct: 2,
+            explain: 'Tuyệt vời! Người thật thà, trung thực sẽ luôn được mọi người yêu quý và tin tưởng!'
+          }
+        ]
+      },
+      {
+        id: 'kien_va_ve_sau',
+        title: '🐜 Kiến Và Ve Sầu',
+        topic: '⏳ Chăm Chỉ Lao Động',
+        icon: '🐜',
+        paragraphs: [
+          [
+            'Suốt mùa hè chan hòa ánh nắng, đàn Kiến cần cù tha từng hạt mồi về tổ.',
+            'Trong khi đó, bác Ve Sầu chỉ thích đậu trên cành phượng vĩ ca hát suốt ngày.'
+          ],
+          [
+            'Khi mùa đông lạnh giá kéo đến, gió bấc thổi ào ào và tuyết rơi trắng xóa.',
+            'Ve Sầu rét run cầm cập, bụng đói meo không có chút gì để ăn.'
+          ],
+          [
+            'Kiến thương tình mở cửa mời Ve Sầu vào sưởi ấm và tặng một bát cháo nóng.',
+            'Ve Sầu xấu hổ cảm ơn và tự hứa từ sau sẽ chăm chỉ làm việc như Kiến.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Suốt mùa hè đầy nắng ấm, đàn Kiến đã làm việc gì?',
+            options: [
+              'Chăm chỉ, cần cù tha từng hạt mồi tích trữ về tổ',
+              'Ngủ say sưa dưới bóng mát cả ngày',
+              'Đi tắm mát ở bờ suối'
+            ],
+            correct: 0,
+            explain: 'Bé giỏi lắm! Đàn Kiến rất chăm chỉ chuẩn bị lương thực cho mùa đông!'
+          },
+          {
+            q: 'Khi mùa đông lạnh giá đến, bạn Ve Sầu gặp khó khăn gì?',
+            options: [
+              'Ve Sầu có một căn nhà ấm cúng đầy đồ ăn',
+              'Ve Sầu bị rét run và đói lả vì không tích trữ thức ăn',
+              'Ve Sầu đi du lịch đến miền đất ấm'
+            ],
+            correct: 1,
+            explain: 'Đúng rồi! Vì mải chơi ca hát nên mùa đông đến Ve Sầu không có gì để ăn!'
+          },
+          {
+            q: 'Qua tấm gương của bạn Kiến, bé rút ra bài học gì?',
+            options: [
+              'Chỉ cần ca hát là có đồ ăn',
+              'Mùa hè chỉ nên đi ngủ',
+              'Phải biết chăm chỉ lao động và lo xa chu đáo cho tương lai'
+            ],
+            correct: 2,
+            explain: 'Xuất sắc! Chăm chỉ, cần cù lao động sẽ mang lại cuộc sống ấm no, hạnh phúc!'
+          }
+        ]
+      },
+      {
+        id: 'chu_ong_cham_chi',
+        title: '🐝 Chú Ong Nâu Chăm Chỉ',
+        topic: '🌻 Cần Cù & Yêu Thiên Nhiên',
+        icon: '🐝',
+        paragraphs: [
+          [
+            'Mỗi sớm tinh mơ, khi những giọt sương mai còn long lanh trên cánh lá, Ong Nâu đã thức giấc.',
+            'Chú vỗ đôi cánh mỏng bay vút vào vườn hoa rực rỡ sắc màu.'
+          ],
+          [
+            'Ong nghiêng mình hút mật ngọt từ hoa bưởi, hoa cam và rắc phấn cho những búp non.',
+            'Chú không ngại đường xa, bay đi bay lại chở mật về xây tổ ấm.'
+          ],
+          [
+            'Tổ ong lúc nào cũng thơm lừng vị ngọt mát lành của trăm loài hoa.',
+            'Các bạn nhỏ trong vườn ai cũng khâm phục và yêu quý chú Ong Nâu siêng năng.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Chú Ong Nâu thức dậy bay đi tìm mật vào thời điểm nào?',
+            options: [
+              'Vào buổi trưa nắng gắt',
+              'Vào sớm tinh mơ khi còn sương mai long lanh',
+              'Vào ban đêm khi trời tối om'
+            ],
+            correct: 1,
+            explain: 'Đúng rồi bé ơi! Ong Nâu luôn dậy thật sớm để đón những giọt sương và mật hoa tươi nhất!'
+          },
+          {
+            q: 'Ong Nâu đã gom mật ngọt từ những loài hoa nào trong vườn?',
+            options: [
+              'Hoa bưởi và hoa cam thơm ngát',
+              'Cây nấm mọc sau mưa',
+              'Cây rong rêu dưới ao hồ'
+            ],
+            correct: 0,
+            explain: 'Chính xác! Ong Nâu hút mật hoa bưởi, hoa cam rồi mang về luyện mật ngọt!'
+          },
+          {
+            q: 'Đức tính đáng quý nhất của chú Ong Nâu là gì?',
+            options: [
+              'Thích bay lượn ngắm cảnh đẹp',
+              'Cần cù, chăm chỉ và kiên trì làm việc mỗi ngày',
+              'Thích ngủ nướng trên cành cây'
+            ],
+            correct: 1,
+            explain: 'Hoan hô bé! Cần cù và chăm chỉ như chú Ong Nâu sẽ giúp bé học thật giỏi!'
+          }
+        ]
+      },
+      {
+        id: 'mon_qua_tang_me',
+        title: '🎁 Món Quà Tặng Mẹ (Bé An)',
+        topic: '💐 Lòng Hiếu Thảo & Yêu Gia Đình',
+        icon: '💐',
+        paragraphs: [
+          [
+            'Hôm nay là sinh nhật của mẹ, bạn An muốn chuẩn bị một món quà thật ý nghĩa.',
+            'An ngồi nắn nót tô một bức tranh gia đình đang quây quần bên mâm cơm ấm cúng.'
+          ],
+          [
+            'Dưới bức tranh, bé viết dòng chữ nắn nót bằng mực tím: "Con chúc mừng sinh nhật mẹ! Con yêu mẹ nhiều lắm!".',
+            'Khi mẹ đi làm về, An hai tay dâng bức tranh tặng mẹ.'
+          ],
+          [
+            'Mẹ xúc động ôm An vào lòng, mỉm cười rưng rưng vì niềm hạnh phúc.',
+            'Đối với mẹ, tấm lòng hiếu thảo và nụ cười của con chính là món quà quý giá nhất trần đời.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Bạn An đã tự tay làm món quà gì để tặng mẹ nhân ngày sinh nhật?',
+            options: [
+              'Mua một hộp kẹo socola đắt tiền',
+              'Vẽ một bức tranh gia đình ấm cúng và viết lời chúc yêu thương',
+              'Hái một chùm quả dại bên đường'
+            ],
+            correct: 1,
+            explain: 'Tuyệt vời! Bạn An tự tay vẽ tranh gia đình bằng tất cả tình yêu thương!'
+          },
+          {
+            q: 'Khi nhận được món quà của con trai, mẹ của An cảm thấy thế nào?',
+            options: [
+              'Mẹ rất buồn và không thích',
+              'Mẹ bận rộn không để ý',
+              'Mẹ vô cùng xúc động, ôm An vào lòng và cảm thấy rất hạnh phúc'
+            ],
+            correct: 2,
+            explain: 'Đúng rồi bé ơi! Tình cảm chân thành của An khiến mẹ vô cùng xúc động và vui mừng!'
+          },
+          {
+            q: 'Món quà quý giá nhất mà các bé có thể dành tặng cho bố mẹ là gì?',
+            options: [
+              'Sự ngoan ngoãn, chăm học và lòng hiếu thảo, yêu thương gia đình',
+              'Đồ chơi đẹp trong siêu thị',
+              'Những chiếc bánh ngọt'
+            ],
+            correct: 0,
+            explain: 'Chính xác! Bé chăm ngoan, học giỏi và biết vâng lời là niềm vui lớn nhất của cha mẹ!'
+          }
+        ]
+      },
+      {
+        id: 'chu_meo_muop',
+        title: '🐱 Chú Mèo Mướp Thông Minh',
+        topic: '🐾 Nhanh Nhẹn & Giúp Đỡ Gia Đình',
+        icon: '🐱',
+        paragraphs: [
+          [
+            'Nhà bé Linh có một chú mèo mướp có bộ lông xám tro vằn đen tuyệt đẹp.',
+            'Mắt chú tròn xoe và sáng quắc trong đêm tối như hai ngọn đèn pha tí hon.'
+          ],
+          [
+            'Bàn chân mèo có đệm thịt êm ái giúp chú di chuyển nhẹ tênh không hề phát ra tiếng động.',
+            'Mỗi khi chú chuột nhắt mon men đến bao thóc, mèo mướp liền lao tới tóm gọn trong chớp mắt.'
+          ],
+          [
+            'Nhờ có mèo mướp chăm chỉ canh gác, lúa thóc trong nhà lúc nào cũng nguyên vẹn.',
+            'Bé Linh rất yêu mèo mướp, chiều nào cũng âu yếm vuốt ve bộ lông mượt mà của chú.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Đôi mắt của chú mèo mướp trong đêm tối trông giống như vật gì?',
+            options: [
+              'Hai hạt dưa nhỏ màu đen',
+              'Hai viên kẹo tròn',
+              'Hai ngọn đèn pha tí hon sáng quắc'
+            ],
+            correct: 2,
+            explain: 'Đúng rồi bé ơi! Đôi mắt mèo ban đêm sáng quắc giúp chú nhìn rõ mọi vật!'
+          },
+          {
+            q: 'Nhờ có đệm thịt êm dưới chân, mèo mướp di chuyển như thế nào?',
+            options: [
+              'Bước đi rất ồn ào',
+              'Bước đi nhẹ tênh, êm ru không phát ra tiếng động',
+              'Chạy nhảy làm đổ bàn ghế'
+            ],
+            correct: 1,
+            explain: 'Chính xác! Đệm chân êm ái giúp mèo nhẹ nhàng tiếp cận chuột mà không bị phát hiện!'
+          },
+          {
+            q: 'Chú mèo mướp đã giúp ích được việc gì cho gia đình bé Linh?',
+            options: [
+              'Bắt chuột bảo vệ bao thóc gạo trong nhà',
+              'Tưới nước cho vườn hoa',
+              'Quét dọn sân nhà sạch sẽ'
+            ],
+            correct: 0,
+            explain: 'Tuyệt vời! Chú mèo mướp bắt chuột rất giỏi giúp bảo vệ thóc gạo cho gia đình!'
+          }
+        ]
+      },
+      {
+        id: 'qua_tao_chia_doi',
+        title: '🍎 Quả Táo Chia Đôi',
+        topic: '💖 Nhường Nhịn & Tình Cảm Anh Em',
+        icon: '🍎',
+        paragraphs: [
+          [
+            'Buổi chiều đi làm về, mẹ thưởng cho hai anh em Nam và Hải một quả táo đỏ chín mọng.',
+            'Quả táo căng tròn, tỏa mùi hương thơm ngào ngạt khiến ai nhìn cũng thích mê.'
+          ],
+          [
+            'Nam là anh cả, liền nhẹ nhàng cắt quả táo làm hai phần.',
+            'Nam đưa nửa quả táo to và đẹp hơn cho em Hải rồi cười nói: "Em ăn phần này ngọt hơn nhé!".'
+          ],
+          [
+            'Hải cảm động đón lấy quả táo, thơm vào má anh và nói: "Em cảm ơn anh Nam thật nhiều!".',
+            'Mẹ nhìn hai anh em biết yêu thương và nhường nhịn nhau, trong lòng dâng trào niềm vui sướng.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Khi nhận được quả táo mẹ cho, anh Nam đã làm gì?',
+            options: [
+              'Ăn hết quả táo một mình',
+              'Cắt làm đôi và nhường phần to hơn cho em trai',
+              'Cất quả táo vào tủ kín'
+            ],
+            correct: 1,
+            explain: 'Bé ngoan lắm! Anh Nam rất biết nhường nhịn và chăm sóc em trai nhỏ!'
+          },
+          {
+            q: 'Hành động của anh Nam thể hiện tình cảm gì?',
+            options: [
+              'Sự tranh giành đồ ăn',
+              'Sự thờ ơ không quan tâm',
+              'Tình yêu thương, nhường nhịn và gắn bó của anh em trong một nhà'
+            ],
+            correct: 2,
+            explain: 'Xuất sắc! Anh em trong gia đình cần yêu thương, đoàn kết và nhường nhịn nhau!'
+          },
+          {
+            q: 'Khi nhận được quà từ người thân, bé cần có thái độ như thế nào?',
+            options: [
+              'Lễ phép nhận bằng hai tay và nói lời cảm ơn chân thành',
+              'Cầm lấy rồi chạy đi chơi ngay',
+              'Chê quả táo nhỏ'
+            ],
+            correct: 0,
+            explain: 'Hoan hô bé! Bé ngoan luôn lễ phép nhận quà bằng hai tay và cảm ơn người lớn!'
+          }
+        ]
+      },
+      {
+        id: 'chiec_o_cua_nam',
+        title: '🍄 Chiếc Ô Nấm Dưới Mưa',
+        topic: '🌧️ Tương Thân Tương Ái',
+        icon: '🍄',
+        paragraphs: [
+          [
+            'Bầu trời đang trong xanh bỗng sầm tối lại, những hạt mưa rào mùa hạ bắt đầu rơi lộp bộp.',
+            'Chú Chuột Nhắt vội chạy nấp dưới một cây nấm to bên bờ suối như chiếc ô xinh xắn.'
+          ],
+          [
+            'Nhìn ra ngoài, Chuột thấy bạn Cào Cào và Bướm Trắng ướt sũng cánh đang loay hoay tìm chỗ trốn.',
+            'Chuột Nhắt liền gọi lớn: "Hai bạn ơi, mau vào đây trú mưa cùng mình này!".'
+          ],
+          [
+            'Ba người bạn nhỏ cùng nép mình ấm áp dưới tán nấm, ríu rít trò chuyện đón nắng bừng lên.',
+            'Tình bạn ấm áp đã giúp các con vật vượt qua cơn mưa lạnh giá một cách vui vẻ.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Khi trời đổ mưa rào, Chuột Nhắt đã tìm được nơi trú ẩn ở đâu?',
+            options: [
+              'Dưới tán một cây nấm to như chiếc ô xinh xắn',
+              'Trong hang đá sâu hoắm',
+              'Trên ngọn cây cổ thụ'
+            ],
+            correct: 0,
+            explain: 'Đúng rồi! Cây nấm xòe rộng như chiếc ô che chở cho Chuột Nhắt khỏi bị ướt!'
+          },
+          {
+            q: 'Thấy bạn Cào Cào và Bướm Trắng bị ướt cánh, Chuột Nhắt đã làm gì?',
+            options: [
+              'Đóng chặt cửa không cho ai vào',
+              'Chạy đi chỗ khác một mình',
+              'Nhiệt tình gọi hai bạn cùng vào nấp mưa dưới tán nấm'
+            ],
+            correct: 2,
+            explain: 'Bé giỏi quá! Chuột Nhắt rất tốt bụng, biết chia sẻ chỗ trú mưa ấm áp với bạn bè!'
+          },
+          {
+            q: 'Câu chuyện Chiếc Ô Nấm nhắn nhủ chúng ta điều gì?',
+            options: [
+              'Khi bạn bè gặp khó khăn, hãy sẵn lòng giúp đỡ và sẻ chia',
+              'Trời mưa nên ở nhà ngủ',
+              'Chỉ cần lo cho bản thân mình'
+            ],
+            correct: 0,
+            explain: 'Chính xác! Biết giúp đỡ người khác lúc hoạn nạn là phẩm chất vô cùng cao đẹp!'
+          }
+        ]
+      },
+      {
+        id: 've_que_tham_ong_ba',
+        title: '🏡 Về Quê Thăm Ông Bà',
+        topic: '🌾 Yêu Quê Hương & Kính Trọng Người Già',
+        icon: '🏡',
+        paragraphs: [
+          [
+            'Kỳ nghỉ hè đến, bé Hoa được bố mẹ cho về quê ngoại thăm ông bà.',
+            'Đường làng quanh co rợp bóng tre xanh, hai bên là cánh đồng lúa chín vàng thơm nức hương phù sa.'
+          ],
+          [
+            'Vừa đến cổng nhà ngói đỏ, Hoa đã chạy ùa vào sà vào vòng tay ấm áp của ông bà.',
+            'Mỗi sáng, Hoa cùng ông xách bình tưới nước cho vườn rau cải và nhổ cỏ quanh gốc cam.'
+          ],
+          [
+            'Buổi trưa, bà quạt cho Hoa ngủ trên chiếc chõng tre mát rượi dưới bóng mát cây xoài.',
+            'Hoa thấy yêu quê hương tha thiết và thầm hứa sẽ luôn chăm ngoan để ông bà vui lòng.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Khung cảnh làng quê nhà ông bà có những nét đẹp gì?',
+            options: [
+              'Nhiều tòa nhà chọc trời và xe cộ đông đúc',
+              'Hàng tre xanh mát và cánh đồng lúa chín vàng thơm nức',
+              'Bãi cát biển mênh mông sóng vỗ'
+            ],
+            correct: 1,
+            explain: 'Tuyệt vời! Làng quê Việt Nam yên bình với rặng tre xanh và cánh đồng lúa vàng óng ả!'
+          },
+          {
+            q: 'Ở quê, bé Hoa đã làm công việc gì cùng với ông nội?',
+            options: [
+              'Tưới nước cho vườn rau cải và nhổ cỏ quanh gốc cam',
+              'Đi câu cá ở biển khơi',
+              'Trèo lên mái nhà bắt chim'
+            ],
+            correct: 0,
+            explain: 'Đúng rồi bé ơi! Hoa rất chăm chỉ giúp ông chăm sóc vườn rau xanh tốt!'
+          },
+          {
+            q: 'Tình cảm của bé Hoa đối với ông bà và quê hương như thế nào?',
+            options: [
+              'Muốn quay về thành phố ngay lập tức',
+              'Cảm thấy buồn tẻ không có gì chơi',
+              'Rất yêu quý ông bà và trân trọng tình cảm ấm áp của quê hương'
+            ],
+            correct: 2,
+            explain: 'Xuất sắc! Luôn ghi nhớ cội nguồn và hiếu thảo với ông bà là nét đẹp đáng quý của trẻ em!'
+          }
+        ]
+      },
+      {
+        id: 'chu_chim_sau_nho',
+        title: '🐦 Chú Chim Sâu Nhỏ',
+        topic: '🌿 Bảo Vệ Môi Trường & Loài Vật Có Ích',
+        icon: '🐦',
+        paragraphs: [
+          [
+            'Trong khu vườn xanh tươi của trường em có một chú chim sâu nhỏ bé chỉ bằng quả chanh.',
+            'Chú khoác chiếc áo lông màu xanh lục lẫn vào màu lá, miệng luôn ríu rít chuyền cành thoăn thoắt.'
+          ],
+          [
+            'Với chiếc mỏ dài và nhọn hoắt, chim sâu kiên nhẫn vạch từng nách lá để tìm bắt những chú sâu độc hại.',
+            'Nhờ có chim sâu miệt mài, bầy sâu bọ không thể phá hoại những chồi non xanh mướt.'
+          ],
+          [
+            'Cây cối trong vườn luôn tươi tốt, đơm hoa trắng tinh khôi và kết những chùm trái ngọt lịm.',
+            'Chúng em luôn nhắc nhau yêu thương và bảo vệ loài chim sâu bé nhỏ đầy ích lợi này.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Chú chim sâu nhỏ dùng chiếc mỏ dài nhọn để làm công việc gì?',
+            options: [
+              'Để ăn trộm quả ngọt chín cây',
+              'Để vạch lá tìm bắt sâu bọ có hại cho cây xanh',
+              'Để đào đất dưới rễ cây'
+            ],
+            correct: 1,
+            explain: 'Đúng rồi bé ơi! Chim sâu bắt sâu bảo vệ cây xanh luôn tươi tốt!'
+          },
+          {
+            q: 'Nhờ sự chăm chỉ của chim sâu, cây cối trong vườn trở nên như thế nào?',
+            options: [
+              'Cây cối tươi tốt, đơm hoa và kết nhiều trái ngọt',
+              'Cây bị rụng hết lá',
+              'Cây cối bị héo úa'
+            ],
+            correct: 0,
+            explain: 'Chính xác! Chim sâu bắt sâu giúp cây cối quanh năm trĩu quả thơm lừng!'
+          },
+          {
+            q: 'Các bạn nhỏ cần có thái độ như thế nào đối với loài chim sâu?',
+            options: [
+              'Dùng súng cao su để bắn chim',
+              'Bắt chim nhốt vào lồng hẹp',
+              'Yêu thương, bảo vệ và không săn bắn các loài chim có ích'
+            ],
+            correct: 2,
+            explain: 'Hoan hô bé! Chúng mình cùng chung tay bảo vệ loài chim có ích cho thiên nhiên nhé!'
+          }
+        ]
+      },
+      {
+        id: 'chiec_dong_ho_bao_thuc',
+        title: '⏰ Chiếc Đồng Hồ Báo Thức',
+        topic: '⌛ Giữ Gìn Nề Nếp & Đúng Giờ',
+        icon: '⏰',
+        paragraphs: [
+          [
+            'Trên góc bàn học của bé Nam có một chiếc đồng hồ báo thức tròn xoe màu xanh da trời.',
+            'Mặt đồng hồ có mười hai chữ số xếp vòng quanh, ba chiếc kim ngắn dài thi nhau gõ nhịp "tích tắc, tích tắc".'
+          ],
+          [
+            'Đúng sáu giờ sáng mỗi ngày, đồng hồ lại gióng lên những tiếng chuông vui tươi: "Reng reng reng!".',
+            'Nghe tiếng chuông quen thuộc, Nam nhanh nhẹn bật dậy gấp chăn màn gọn gàng và đánh răng rửa mặt.'
+          ],
+          [
+            'Bé luôn kịp ăn sáng và cắp sách đến trường trước giờ vào lớp trong niềm vui hân hoan.',
+            'Chiếc đồng hồ báo thức thực sự là người bạn thân thiết giúp Nam rèn luyện thói quen tự giác và đúng giờ.'
+          ]
+        ],
+        questions: [
+          {
+            q: 'Vào lúc sáu giờ sáng mỗi ngày, chiếc đồng hồ đã làm gì?',
+            options: [
+              'Reo chuông "Reng reng reng!" báo thức Nam thức dậy',
+              'Tự động tắt đèn trong phòng',
+              'Chạy lùi kim lại'
+            ],
+            correct: 0,
+            explain: 'Đúng rồi bé ơi! Tiếng chuông reng reng giục bé Nam thức dậy đón ngày mới tươi vui!'
+          },
+          {
+            q: 'Nghe tiếng chuông đồng hồ báo thức, Nam đã làm những việc gì?',
+            options: [
+              'Nằm ngủ nướng thêm một tiếng',
+              'Khóc nhè và tắt chuông đi',
+              'Nhanh nhẹn thức dậy, gấp chăn màn và chuẩn bị đi học đúng giờ'
+            ],
+            correct: 2,
+            explain: 'Chính xác! Nam có tính tự giác rất cao, dậy sớm chuẩn bị sách vở đến trường!'
+          },
+          {
+            q: 'Thói quen dậy sớm và đúng giờ mang lại lợi ích gì cho các bé?',
+            options: [
+              'Giúp bé khỏe mạnh, tự tin và không bao giờ bị muộn học',
+              'Làm bé cảm thấy mệt mỏi hơn',
+              'Không có lợi ích gì cả'
+            ],
+            correct: 0,
+            explain: 'Tuyệt vời! Đi học đúng giờ là nề nếp tốt giúp bé trở thành học sinh chăm ngoan!'
           }
         ]
       }
@@ -1276,12 +1798,18 @@ class VietnameseApp {
 
     stories.forEach((story, idx) => {
       const chip = document.createElement('button');
-      chip.className = 'story-chip' + (idx === this.currentStoryIndex ? ' active' : '');
+      const isActive = (idx === this.currentStoryIndex);
+      chip.className = 'story-chip' + (isActive ? ' active' : '');
       chip.innerHTML = `<span>${story.icon}</span> <span>${story.title.split('(')[0].trim()}</span>`;
       chip.addEventListener('click', () => {
         this.selectStory(idx);
       });
       this.storyChipsList.appendChild(chip);
+      if (isActive) {
+        setTimeout(() => {
+          chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }, 60);
+      }
     });
   }
 

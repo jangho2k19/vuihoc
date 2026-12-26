@@ -6,37 +6,37 @@
 
 class VietnameseApp {
   constructor() {
-    // 1. 29 CHỮ CÁI TIẾNG VIỆT CHÍNH THỨC (Chuẩn âm vị học BGD&ĐT - KHÔNG CÓ TỪ 'ÂM', Ă đọc là Á, Â đọc là Ớ)
+    // 1. 29 CHỮ CÁI TIẾNG VIỆT CHÍNH THỨC (đọc đúng âm chữ: Ă là ă, Â là â)
     this.alphabetData = [
       { upper: 'A', lower: 'a', sound: 'A', letterName: 'A', ipa: '/a/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Con Gà', icon: '🐔', spelling: 'A - Con Gà', sentence: 'Chữ A trong từ Con Gà', sayPhonic: 'A', sayExample: 'A. Con Gà!' },
-      { upper: 'Ă', lower: 'ă', sound: 'Á', letterName: 'Ă (Á)', ipa: '/ă/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Mặt Trăng', icon: '🌙', spelling: 'Á - Mặt Trăng', sentence: 'Chữ Ă phát âm là Á trong từ Mặt Trăng', sayPhonic: 'Á', sayExample: 'Á. Mặt Trăng!' },
-      { upper: 'Â', lower: 'â', sound: 'Ớ', letterName: 'Â (Ớ)', ipa: '/ɤ̆/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Cây Nấm', icon: '🍄', spelling: 'Ớ - Cây Nấm', sentence: 'Chữ Â phát âm là Ớ trong từ Cây Nấm', sayPhonic: 'Ớ', sayExample: 'Ớ. Cây Nấm!' },
-      { upper: 'B', lower: 'b', sound: 'Bờ', letterName: 'Bê (Bờ)', ipa: '/b/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Quả Bóng', icon: '⚽', spelling: 'Bờ - Quả Bóng', sentence: 'Chữ Bờ trong từ Quả Bóng', sayPhonic: 'Bờ', sayExample: 'Bờ. Quả Bóng!' },
-      { upper: 'C', lower: 'c', sound: 'Cờ', letterName: 'Cờ (Xê)', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Cá', icon: '🐟', spelling: 'Cờ - a - ca - sắc - cá', sentence: 'Chữ Cờ trong từ Con Cá', sayPhonic: 'Cờ', sayExample: 'Cờ. Con Cá!' },
-      { upper: 'D', lower: 'd', sound: 'Dờ', letterName: 'Dê (Dờ)', ipa: '/z/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Dưa Hấu', icon: '🍉', spelling: 'Dờ - ưa - dưa', sentence: 'Chữ Dờ trong từ Dưa Hấu', sayPhonic: 'Dờ', sayExample: 'Dờ. Dưa Hấu!' },
-      { upper: 'Đ', lower: 'đ', sound: 'Đờ', letterName: 'Đê (Đờ)', ipa: '/d/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Đồng Hồ', icon: '⏰', spelling: 'Đờ - Đồng Hồ', sentence: 'Chữ Đờ trong từ Đồng Hồ', sayPhonic: 'Đờ', sayExample: 'Đờ. Đồng Hồ!' },
+      { upper: 'Ă', lower: 'ă', sound: 'Ă', letterName: 'Ă', ipa: '/ă/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Mặt Trăng', icon: '🌙', spelling: 'Ă - Mặt Trăng', sentence: 'Chữ Ă trong từ Mặt Trăng', sayPhonic: 'Ă', sayExample: 'Ă. Mặt Trăng!' },
+      { upper: 'Â', lower: 'â', sound: 'Â', letterName: 'Â', ipa: '/ɤ̆/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Cây Nấm', icon: '🍄', spelling: 'Â - Cây Nấm', sentence: 'Chữ Â trong từ Cây Nấm', sayPhonic: 'Â', sayExample: 'Â. Cây Nấm!' },
+      { upper: 'B', lower: 'b', sound: 'Bờ', letterName: 'Bê', ipa: '/b/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Quả Bóng', icon: '⚽', spelling: 'Bờ - Quả Bóng', sentence: 'Chữ Bờ trong từ Quả Bóng', sayPhonic: 'Bờ', sayExample: 'Bờ. Quả Bóng!' },
+      { upper: 'C', lower: 'c', sound: 'Cờ', letterName: 'Xê', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Cá', icon: '🐟', spelling: 'Cờ - a - ca - sắc - cá', sentence: 'Chữ Cờ trong từ Con Cá', sayPhonic: 'Cờ', sayExample: 'Cờ. Con Cá!' },
+      { upper: 'D', lower: 'd', sound: 'Dờ', letterName: 'Dê', ipa: '/z/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Dưa Hấu', icon: '🍉', spelling: 'Dờ - ưa - dưa', sentence: 'Chữ Dờ trong từ Dưa Hấu', sayPhonic: 'Dờ', sayExample: 'Dờ. Dưa Hấu!' },
+      { upper: 'Đ', lower: 'đ', sound: 'Đờ', letterName: 'Đê', ipa: '/d/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Đồng Hồ', icon: '⏰', spelling: 'Đờ - Đồng Hồ', sentence: 'Chữ Đờ trong từ Đồng Hồ', sayPhonic: 'Đờ', sayExample: 'Đờ. Đồng Hồ!' },
       { upper: 'E', lower: 'e', sound: 'E', letterName: 'E', ipa: '/ε/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Em Bé', icon: '👶', spelling: 'E - Em Bé', sentence: 'Chữ E trong từ Em Bé', sayPhonic: 'E', sayExample: 'E. Em Bé!' },
       { upper: 'Ê', lower: 'ê', sound: 'Ê', letterName: 'Ê', ipa: '/e/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Con Ếch', icon: '🐸', spelling: 'Ê - Con Ếch', sentence: 'Chữ Ê trong từ Con Ếch', sayPhonic: 'Ê', sayExample: 'Ê. Con Ếch!' },
-      { upper: 'G', lower: 'g', sound: 'Gờ', letterName: 'Gờ (Giê)', ipa: '/ɣ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Ghế Gỗ', icon: '🪑', spelling: 'Gờ - Ghế Gỗ', sentence: 'Chữ Gờ trong từ Ghế Gỗ', sayPhonic: 'Gờ', sayExample: 'Gờ. Ghế Gỗ!' },
-      { upper: 'H', lower: 'h', sound: 'Hờ', letterName: 'Hờ', ipa: '/h/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Bông Hoa', icon: '🌸', spelling: 'Hờ - oa - hoa', sentence: 'Chữ Hờ trong từ Bông Hoa', sayPhonic: 'Hờ', sayExample: 'Hờ. Bông Hoa!' },
-      { upper: 'I', lower: 'i', sound: 'I', letterName: 'I (i ngắn)', ipa: '/i/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Viên Bi', icon: '🔮', spelling: 'Bờ - i - bi', sentence: 'Chữ I trong từ Viên Bi', sayPhonic: 'I', sayExample: 'I. Viên Bi!' },
-      { upper: 'K', lower: 'k', sound: 'Cờ', letterName: 'Ca (ghi âm Cờ)', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Cây Kem', icon: '🍦', spelling: 'Cờ - em - kem', sentence: 'Chữ Ca ghi âm Cờ trong Cây Kem', sayPhonic: 'Cờ', sayExample: 'Cờ. Cây Kem!' },
-      { upper: 'L', lower: 'l', sound: 'Lờ', letterName: 'Lờ', ipa: '/l/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Chiếc Lá', icon: '🍃', spelling: 'Lờ - a - la - sắc - lá', sentence: 'Chữ Lờ trong từ Chiếc Lá', sayPhonic: 'Lờ', sayExample: 'Lờ. Chiếc Lá!' },
-      { upper: 'M', lower: 'm', sound: 'Mờ', letterName: 'Mờ', ipa: '/m/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Mèo', icon: '🐱', spelling: 'Mờ - eo - meo - huyền - mèo', sentence: 'Chữ Mờ trong từ Con Mèo', sayPhonic: 'Mờ', sayExample: 'Mờ. Con Mèo!' },
-      { upper: 'N', lower: 'n', sound: 'Nờ', letterName: 'Nờ', ipa: '/n/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Nụ Hoa', icon: '🌷', spelling: 'Nờ - u - nu - nặng - nụ', sentence: 'Chữ Nờ trong từ Nụ Hoa', sayPhonic: 'Nờ', sayExample: 'Nờ. Nụ Hoa!' },
+      { upper: 'G', lower: 'g', sound: 'Gờ', letterName: 'Giê', ipa: '/ɣ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Ghế Gỗ', icon: '🪑', spelling: 'Gờ - Ghế Gỗ', sentence: 'Chữ Gờ trong từ Ghế Gỗ', sayPhonic: 'Gờ', sayExample: 'Gờ. Ghế Gỗ!' },
+      { upper: 'H', lower: 'h', sound: 'Hờ', letterName: 'Hát', ipa: '/h/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Bông Hoa', icon: '🌸', spelling: 'Hờ - oa - hoa', sentence: 'Chữ Hờ trong từ Bông Hoa', sayPhonic: 'Hờ', sayExample: 'Hờ. Bông Hoa!' },
+      { upper: 'I', lower: 'i', sound: 'I', letterName: 'I ngắn', ipa: '/i/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Viên Bi', icon: '🔮', spelling: 'Bờ - i - bi', sentence: 'Chữ I trong từ Viên Bi', sayPhonic: 'I', sayExample: 'I. Viên Bi!' },
+      { upper: 'K', lower: 'k', sound: 'Ca', letterName: 'Ca', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Cây Kem', icon: '🍦', spelling: 'Ca - em - kem', sentence: 'Chữ Ca trong từ Cây Kem', sayPhonic: 'Ca', sayExample: 'Ca. Cây Kem!' },
+      { upper: 'L', lower: 'l', sound: 'Lờ', letterName: 'E-lờ', ipa: '/l/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Chiếc Lá', icon: '🍃', spelling: 'Lờ - a - la - sắc - lá', sentence: 'Chữ Lờ trong từ Chiếc Lá', sayPhonic: 'Lờ', sayExample: 'Lờ. Chiếc Lá!' },
+      { upper: 'M', lower: 'm', sound: 'Mờ', letterName: 'Em-mờ', ipa: '/m/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Mèo', icon: '🐱', spelling: 'Mờ - eo - meo - huyền - mèo', sentence: 'Chữ Mờ trong từ Con Mèo', sayPhonic: 'Mờ', sayExample: 'Mờ. Con Mèo!' },
+      { upper: 'N', lower: 'n', sound: 'Nờ', letterName: 'En-nờ', ipa: '/n/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Nụ Hoa', icon: '🌷', spelling: 'Nờ - u - nu - nặng - nụ', sentence: 'Chữ Nờ trong từ Nụ Hoa', sayPhonic: 'Nờ', sayExample: 'Nờ. Nụ Hoa!' },
       { upper: 'O', lower: 'o', sound: 'O', letterName: 'O', ipa: '/ɔ/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Con Ong', icon: '🐝', spelling: 'O - Con Ong', sentence: 'Chữ O trong từ Con Ong', sayPhonic: 'O', sayExample: 'O. Con Ong!' },
       { upper: 'Ô', lower: 'ô', sound: 'Ô', letterName: 'Ô', ipa: '/o/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Cái Ô', icon: '☂️', spelling: 'Ô - Cái Ô', sentence: 'Chữ Ô trong từ Cái Ô', sayPhonic: 'Ô', sayExample: 'Ô. Cái Ô!' },
       { upper: 'Ơ', lower: 'ơ', sound: 'Ơ', letterName: 'Ơ', ipa: '/ɤ/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Lá Cờ', icon: '🚩', spelling: 'Cờ - ơ - cơ - huyền - cờ', sentence: 'Chữ Ơ trong từ Lá Cờ', sayPhonic: 'Ơ', sayExample: 'Ơ. Lá Cờ!' },
-      { upper: 'P', lower: 'p', sound: 'Pờ', letterName: 'Pê (Pờ)', ipa: '/p/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Đèn Pin', icon: '🔦', spelling: 'Pờ - in - pin', sentence: 'Chữ Pờ trong từ Đèn Pin', sayPhonic: 'Pờ', sayExample: 'Pờ. Đèn Pin!' },
-      { upper: 'Q', lower: 'q', sound: 'Quờ', letterName: 'Quy (Quờ)', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Quả Quýt', icon: '🍊', spelling: 'Quờ - yt - quyt - sắc - quýt', sentence: 'Chữ Quờ trong từ Quả Quýt', sayPhonic: 'Quờ', sayExample: 'Quờ. Quả Quýt!' },
-      { upper: 'R', lower: 'r', sound: 'Rờ', letterName: 'Rờ', ipa: '/ʐ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Rùa', icon: '🐢', spelling: 'Rờ - ua - rua - huyền - rùa', sentence: 'Chữ Rờ trong từ Con Rùa', sayPhonic: 'Rờ', sayExample: 'Rờ. Con Rùa!' },
-      { upper: 'S', lower: 's', sound: 'Sờ', letterName: 'Sờ (uốn lưỡi)', ipa: '/ʂ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Ngôi Sao', icon: '⭐', spelling: 'Sờ - ao - sao', sentence: 'Chữ Sờ trong từ Ngôi Sao', sayPhonic: 'Sờ', sayExample: 'Sờ. Ngôi Sao!' },
-      { upper: 'T', lower: 't', sound: 'Tờ', letterName: 'Tê (Tờ)', ipa: '/t/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Tôm', icon: '🦐', spelling: 'Tờ - ôm - tôm', sentence: 'Chữ Tờ trong từ Con Tôm', sayPhonic: 'Tờ', sayExample: 'Tờ. Con Tôm!' },
+      { upper: 'P', lower: 'p', sound: 'Pờ', letterName: 'Pê', ipa: '/p/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Đèn Pin', icon: '🔦', spelling: 'Pờ - in - pin', sentence: 'Chữ Pờ trong từ Đèn Pin', sayPhonic: 'Pờ', sayExample: 'Pờ. Đèn Pin!' },
+      { upper: 'Q', lower: 'q', sound: 'Quờ', letterName: 'Quy', ipa: '/k/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Quả Quýt', icon: '🍊', spelling: 'Quờ - yt - quyt - sắc - quýt', sentence: 'Chữ Quờ trong từ Quả Quýt', sayPhonic: 'Quờ', sayExample: 'Quờ. Quả Quýt!' },
+      { upper: 'R', lower: 'r', sound: 'Rờ', letterName: 'E-rờ', ipa: '/ʐ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Rùa', icon: '🐢', spelling: 'Rờ - ua - rua - huyền - rùa', sentence: 'Chữ Rờ trong từ Con Rùa', sayPhonic: 'Rờ', sayExample: 'Rờ. Con Rùa!' },
+      { upper: 'S', lower: 's', sound: 'Sờ', letterName: 'Ét-sì', ipa: '/ʂ/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Ngôi Sao', icon: '⭐', spelling: 'Sờ - ao - sao', sentence: 'Chữ Sờ trong từ Ngôi Sao', sayPhonic: 'Sờ', sayExample: 'Sờ. Ngôi Sao!' },
+      { upper: 'T', lower: 't', sound: 'Tờ', letterName: 'Tê', ipa: '/t/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Tôm', icon: '🦐', spelling: 'Tờ - ôm - tôm', sentence: 'Chữ Tờ trong từ Con Tôm', sayPhonic: 'Tờ', sayExample: 'Tờ. Con Tôm!' },
       { upper: 'U', lower: 'u', sound: 'U', letterName: 'U', ipa: '/u/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Búp Bê', icon: '🪆', spelling: 'Bờ - up - bup - sắc - búp', sentence: 'Chữ U trong từ Búp Bê', sayPhonic: 'U', sayExample: 'U. Búp Bê!' },
       { upper: 'Ư', lower: 'ư', sound: 'Ư', letterName: 'Ư', ipa: '/ɯ/', category: 'vowel', categoryName: 'Nguyên âm đơn', word: 'Con Hươu', icon: '🦌', spelling: 'Hờ - ươu - hươu', sentence: 'Chữ Ư trong từ Con Hươu', sayPhonic: 'Ư', sayExample: 'Ư. Con Hươu!' },
-      { upper: 'V', lower: 'v', sound: 'Vờ', letterName: 'Vê (Vờ)', ipa: '/v/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Vịt', icon: '🦆', spelling: 'Vờ - it - vit - nặng - vịt', sentence: 'Chữ Vờ trong từ Con Vịt', sayPhonic: 'Vờ', sayExample: 'Vờ. Con Vịt!' },
-      { upper: 'X', lower: 'x', sound: 'Xờ', letterName: 'Xờ (xờ nhẹ)', ipa: '/s/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Xe Đạp', icon: '🚲', spelling: 'Xờ - e - xe', sentence: 'Chữ Xờ trong từ Xe Đạp', sayPhonic: 'Xờ', sayExample: 'Xờ. Xe Đạp!' },
-      { upper: 'Y', lower: 'y', sound: 'I', letterName: 'I dài (y)', ipa: '/i/', category: 'vowel', categoryName: 'Bán nguyên âm', word: 'Chim Yến', icon: '🐦', spelling: 'I - ên - yên - sắc - yến', sentence: 'Chữ Y dài trong Chim Yến', sayPhonic: 'I', sayExample: 'I. Chim Yến!' },
+      { upper: 'V', lower: 'v', sound: 'Vờ', letterName: 'Vê', ipa: '/v/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Con Vịt', icon: '🦆', spelling: 'Vờ - it - vit - nặng - vịt', sentence: 'Chữ Vờ trong từ Con Vịt', sayPhonic: 'Vờ', sayExample: 'Vờ. Con Vịt!' },
+      { upper: 'X', lower: 'x', sound: 'Xờ', letterName: 'Ích-sì', ipa: '/s/', category: 'consonant', categoryName: 'Phụ âm đầu', word: 'Xe Đạp', icon: '🚲', spelling: 'Xờ - e - xe', sentence: 'Chữ Xờ trong từ Xe Đạp', sayPhonic: 'Xờ', sayExample: 'Xờ. Xe Đạp!' },
+      { upper: 'Y', lower: 'y', sound: 'I dài', letterName: 'I dài', ipa: '/i/', category: 'vowel', categoryName: 'Bán nguyên âm', word: 'Chim Yến', icon: '🐦', spelling: 'I dài - yên - sắc - yến', sentence: 'Chữ Y đọc là I dài trong Chim Yến', sayPhonic: 'I dài', sayExample: 'I dài. Chim Yến!' },
 
       // 2. 11 PHỤ ÂM GHÉP CHUẨN ÂM VỊ HỌC BỘ GIÁO DỤC
       { upper: 'CH', lower: 'ch', sound: 'Chờ', letterName: 'Chờ', ipa: '/c/', category: 'compound', categoryName: 'Phụ âm ghép', word: 'Con Chim', icon: '🐦', spelling: 'Chờ - im - chim', sentence: 'Chờ trong từ Con Chim', sayPhonic: 'Chờ', sayExample: 'Chờ. Con Chim!' },
@@ -59,12 +59,13 @@ class VietnameseApp {
 
     this.isUppercase = true;
     this.currentCategory = 'all'; // 'all', 'vowel', 'consonant', 'compound', 'diphthong'
-    this.pronounceMode = 'phonic'; // 'phonic' (chuẩn BGD: Bờ, Cờ...) hoặc 'letter_name' (Bê, Xê...)
+    this.pronounceMode = 'phonic'; // 'phonic' (a, ă, â, bờ...) hoặc 'letter_name' (bê, xê, ca...)
     this.selectedLetter = this.alphabetData[0];
 
     // Scores
     this.quizScore = 0;
     this.rhymeScore = 0;
+    this.vannScore = 0;
     this.tonesScore = 0;
     this.spellingScore = 0;
     this.compoundsScore = 0;
@@ -118,6 +119,13 @@ class VietnameseApp {
     this.rhymeFeedback = document.getElementById('vnRhymeFeedbackBox');
     this.rhymeScoreEl = document.getElementById('vnRhymeScore');
     this.btnRhymeNew = document.getElementById('btnVnRhymeNew');
+
+    // Luyện Vần (an, ong, ôi...) elements
+    this.vannQArea = document.getElementById('vnVannQuestionArea');
+    this.vannAArea = document.getElementById('vnVannAnswersArea');
+    this.vannFeedback = document.getElementById('vnVannFeedbackBox');
+    this.vannScoreEl = document.getElementById('vnVannScore');
+    this.btnVannNew = document.getElementById('btnVnVannNew');
 
     // Tones elements
     this.tonesQArea = document.getElementById('vnTonesQuestionArea');
@@ -189,6 +197,9 @@ class VietnameseApp {
         break;
       case 'vn-rhyme':
         this.loadRhymeQuestion();
+        break;
+      case 'vn-vann':
+        this.loadVannQuestion();
         break;
       case 'vn-sentence':
         this.loadSentenceQuestion();
@@ -286,6 +297,7 @@ class VietnameseApp {
     if (this.btnCompoundsNew) this.btnCompoundsNew.addEventListener('click', () => this.loadCompoundsQuestion());
     if (this.btnQuizNew) this.btnQuizNew.addEventListener('click', () => this.loadQuizQuestion());
     if (this.btnRhymeNew) this.btnRhymeNew.addEventListener('click', () => this.loadRhymeQuestion());
+    if (this.btnVannNew) this.btnVannNew.addEventListener('click', () => this.loadVannQuestion());
     if (this.btnSentenceNew) this.btnSentenceNew.addEventListener('click', () => this.loadSentenceQuestion());
 
     // Reading Story events
@@ -406,7 +418,7 @@ class VietnameseApp {
     }
   }
 
-  // Nghe chỉ riêng âm vị học chuẩn của chữ (ví dụ: "Bờ", "Hờ", "Á", "Ớ", "Cờ")
+  // Nghe đúng âm chữ cái (ví dụ: \"Bờ\", \"Hờ\", \"Ă\", \"Â\", \"Ca\")
   speakPhonicSound() {
     if (!this.selectedLetter) return;
     window.soundSys.speak(this.selectedLetter.sound);
@@ -418,7 +430,7 @@ class VietnameseApp {
     window.soundSys.speak(this.selectedLetter.sayExample);
   }
 
-  // Phát âm chữ cái khi click vào ô: phát âm trực tiếp âm của chữ (ví dụ: bấm A đọc "a", B đọc "bờ", Ă đọc "á", Â đọc "ớ")
+  // Phát âm chữ cái khi click vào ô (A đọc \"a\", Ă đọc \"ă\", Â đọc \"â\", B đọc \"bờ\", Y đọc \"i dài\")
   speakCurrentLetter() {
     if (!this.selectedLetter) return;
     if (this.pronounceMode === 'letter_name') {
@@ -843,7 +855,15 @@ class VietnameseApp {
       { full: 'CÂY KEM', missing: 'K _ M', answer: 'E', icon: '🍦', choices: ['E', 'Ê', 'A', 'O'], say: 'Cây kem' },
       { full: 'XE ĐẠP', missing: '_ E ĐẠP', answer: 'X', icon: '🚲', choices: ['X', 'S', 'C', 'K'], say: 'Xe đạp' },
       { full: 'ĐỒNG HỒ', missing: '_ Ồ N G H Ồ', answer: 'Đ', icon: '⏰', choices: ['Đ', 'D', 'B', 'T'], say: 'Đồng hồ' },
-      { full: 'MẶT TRĂNG', missing: 'M _ T T R Ă N G', answer: 'Ặ', icon: '🌙', choices: ['Ặ', 'Ậ', 'Ạ', 'Ă'], say: 'Mặt trăng' }
+      { full: 'MẶT TRĂNG', missing: 'M _ T T R Ă N G', answer: 'Ặ', icon: '🌙', choices: ['Ặ', 'Ậ', 'Ạ', 'Ă'], say: 'Mặt trăng' },
+      { full: 'CON CHIM', missing: 'C _ N C H I M', answer: 'O', icon: '🐦', choices: ['O', 'Ô', 'Ơ', 'U'], say: 'Con chim' },
+      { full: 'CHÚ CÚN', missing: 'C H Ú C _ N', answer: 'Ú', icon: '🐶', choices: ['Ú', 'Á', 'Ó', 'Í'], say: 'Chú cún' },
+      { full: 'QUẢ TÁO', missing: 'Q U Ả T _ O', answer: 'Á', icon: '🍎', choices: ['Á', 'Ó', 'Ú', 'É'], say: 'Quả táo' },
+      { full: 'QUYỂN SÁCH', missing: '_ Á C H', answer: 'S', icon: '📖', choices: ['S', 'X', 'C', 'T'], say: 'Quyển sách' },
+      { full: 'ĐÁM MÂY', missing: 'M _ Y', answer: 'Â', icon: '☁️', choices: ['Â', 'A', 'Ă', 'Ê'], say: 'Đám mây' },
+      { full: 'CÁI CÂY', missing: '_ Â Y', answer: 'C', icon: '🌳', choices: ['C', 'K', 'G', 'L'], say: 'Cái cây' },
+      { full: 'NGÔI NHÀ', missing: 'N H _', answer: 'À', icon: '🏠', choices: ['À', 'Á', 'Ạ', 'Ả'], say: 'Ngôi nhà' },
+      { full: 'NGÔI SAO', missing: '_ A O', answer: 'S', icon: '⭐', choices: ['S', 'X', 'B', 'M'], say: 'Ngôi sao' }
     ];
 
     const q = rhymeWords[Math.floor(Math.random() * rhymeWords.length)];
@@ -895,6 +915,89 @@ class VietnameseApp {
 
     setTimeout(() => {
       window.soundSys.speak(`Đây là hình ${q.say} nè. Còn thiếu chữ cái nào vậy bé ơi?`);
+    }, 200);
+  }
+
+  // ================= 6b. LUYỆN VẦN (an, ong, ôi, anh...) =================
+  loadVannQuestion() {
+    if (!this.vannQArea || !this.vannAArea || !this.vannFeedback) return;
+    this.vannFeedback.className = 'feedback-box';
+    this.vannFeedback.textContent = '';
+    this.vannAArea.innerHTML = '';
+    this.vannQArea.innerHTML = '';
+
+    const vannItems = [
+      { word: 'CÁI BÀN', missing: 'B _ _', ans: 'an', icon: '🪑', choices: ['an', 'ăn', 'ân', 'on'], say: 'Cái bàn' },
+      { word: 'KHĂN MẶT', missing: 'KH _ _', ans: 'ăn', icon: '🧻', choices: ['ăn', 'an', 'en', 'ân'], say: 'Khăn mặt' },
+      { word: 'SÂN TRƯỜNG', missing: 'S _ _', ans: 'ân', icon: '🏫', choices: ['ân', 'an', 'ăn', 'un'], say: 'Sân trường' },
+      { word: 'ĐÈN PIN', missing: 'Đ _ _', ans: 'en', icon: '🔦', choices: ['en', 'ên', 'in', 'an'], say: 'Đèn pin' },
+      { word: 'CON NHỆN', missing: 'NH _ _', ans: 'ên', icon: '🕷️', choices: ['ên', 'en', 'in', 'ôn'], say: 'Con nhện' },
+      { word: 'QUẢ CHÍN', missing: 'CH _ _', ans: 'in', icon: '🍒', choices: ['in', 'en', 'un', 'an'], say: 'Quả chín' },
+      { word: 'CON CHỒN', missing: 'CH _ _', ans: 'ôn', icon: '🦝', choices: ['ôn', 'on', 'ơn', 'un'], say: 'Con chồn' },
+      { word: 'SƠN CA', missing: 'S _ _', ans: 'ơn', icon: '🐦', choices: ['ơn', 'ôn', 'on', 'ân'], say: 'Sơn ca' },
+      { word: 'CON CÚN', missing: 'C _ _', ans: 'un', icon: '🐶', choices: ['un', 'in', 'on', 'ăn'], say: 'Con cún' },
+      { word: 'QUẢ VẢI', missing: 'V _ _', ans: 'ai', icon: '🍒', choices: ['ai', 'oi', 'ui', 'ao'], say: 'Quả vải' },
+      { word: 'CON VOI', missing: 'V _ _', ans: 'oi', icon: '🐘', choices: ['oi', 'ôi', 'ơi', 'ai'], say: 'Con voi' },
+      { word: 'NGÔI SAO', missing: 'NG _ _', ans: 'ôi', icon: '⭐', choices: ['ôi', 'oi', 'ơi', 'ui'], say: 'Ngôi sao' },
+      { word: 'ĐỒ CHƠI', missing: 'CH _ _', ans: 'ơi', icon: '🧸', choices: ['ơi', 'ôi', 'oi', 'ai'], say: 'Đồ chơi' },
+      { word: 'CÁI ÁO', missing: '_ _', ans: 'ao', icon: '👕', choices: ['ao', 'eo', 'au', 'ai'], say: 'Cái áo' },
+      { word: 'CON MÈO', missing: 'M _ _', ans: 'eo', icon: '🐱', choices: ['eo', 'ao', 'êu', 'oi'], say: 'Con mèo' },
+      { word: 'CON ONG', missing: '_ _ _', ans: 'ong', icon: '🐝', choices: ['ong', 'ông', 'ang', 'ung'], say: 'Con ong' },
+      { word: 'BÔNG HOA', missing: 'B _ _ _', ans: 'ông', icon: '🌸', choices: ['ông', 'ong', 'ăng', 'anh'], say: 'Bông hoa' },
+      { word: 'QUẢ CHANH', missing: 'CH _ _ _', ans: 'anh', icon: '🍋', choices: ['anh', 'inh', 'enh', 'ong'], say: 'Quả chanh' },
+      { word: 'GIA ĐÌNH', missing: 'Đ _ _ _', ans: 'inh', icon: '👨‍👩‍👧', choices: ['inh', 'anh', 'ung', 'ong'], say: 'Gia đình' },
+      { word: 'CÁI BÁNH', missing: 'B _ _ _', ans: 'anh', icon: '🍰', choices: ['anh', 'inh', 'ăng', 'ân'], say: 'Cái bánh' }
+    ];
+
+    const q = vannItems[Math.floor(Math.random() * vannItems.length)];
+
+    this.vannQArea.innerHTML = `
+      <div class="math-visual-items">
+        <span style="font-size: 4.8rem;">${q.icon}</span>
+      </div>
+      <div class="math-question-text" style="letter-spacing: 3px;">${q.missing}</div>
+      <div class="math-prompt-hint">Từ đúng: <strong>${q.say}</strong> (${q.word}). Bé hãy chọn vần còn thiếu nhé!</div>
+    `;
+
+    const praiseMsg = `Đúng rồi bé ơi! Tiếng trong từ ${q.say} có vần ${q.ans} nhé!`;
+    window.soundSys.preloadAudio(praiseMsg);
+
+    [...q.choices].sort(() => Math.random() - 0.5).forEach(vann => {
+      const btn = document.createElement('button');
+      btn.className = 'answer-choice-btn';
+      btn.style.fontSize = '2.2rem';
+      btn.textContent = vann;
+      btn.addEventListener('click', () => {
+        const isCorrect = (vann === q.ans);
+        const allBtns = this.vannAArea.querySelectorAll('.answer-choice-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+          btn.classList.add('correct');
+          window.soundSys.playCorrect();
+          this.vannFeedback.className = 'feedback-box correct';
+          this.vannFeedback.textContent = `🎉 Tuyệt vời! Từ "${q.word}" có vần "${q.ans}"!`;
+          this.vannScore += 1;
+          if (this.vannScoreEl) this.vannScoreEl.textContent = this.vannScore;
+          window.rewards.addStars(1, "Bé nhận diện vần Tiếng Việt giỏi quá!");
+          window.rewards.recordActivity('vnScore', 1);
+          window.soundSys.speakThen(praiseMsg, () => this.loadVannQuestion(), 700);
+        } else {
+          btn.classList.add('wrong');
+          window.soundSys.playWrong();
+          this.vannFeedback.className = 'feedback-box wrong';
+          this.vannFeedback.textContent = `Chưa đúng vần rồi bé ơi! Bé nghe lại từ "${q.say}" rồi chọn lại nhé!`;
+          window.soundSys.speak("Chưa đúng vần rồi bé ơi, bé thử lại nhé!");
+          setTimeout(() => {
+            allBtns.forEach(b => { b.disabled = false; b.classList.remove('wrong'); });
+          }, 1600);
+        }
+      });
+      this.vannAArea.appendChild(btn);
+    });
+
+    setTimeout(() => {
+      window.soundSys.speak(`Hình ${q.say} nè bé! Còn thiếu vần nào vậy ta?`);
     }, 200);
   }
 
@@ -1038,6 +1141,7 @@ class VietnameseApp {
             this.sentenceScore += 1;
             this.sentenceScoreEl.textContent = this.sentenceScore;
             window.rewards.addStars(2, "Bé ghép câu xuất sắc quá chừng!");
+            window.rewards.recordActivity('vnScore', 1);
             window.soundSys.playCorrect();
             const praiseMsg = `Hoan hô! Bé đã ghép thành công câu: ${q.say} nhé!`;
             window.soundSys.speakThen(praiseMsg, () => this.loadSentenceQuestion(), 700);
@@ -1800,7 +1904,8 @@ class VietnameseApp {
       const chip = document.createElement('button');
       const isActive = (idx === this.currentStoryIndex);
       chip.className = 'story-chip' + (isActive ? ' active' : '');
-      chip.innerHTML = `<span>${story.icon}</span> <span>${story.title.split('(')[0].trim()}</span>`;
+      const cleanTitle = story.title.replace(story.icon, '').split('(')[0].trim();
+      chip.innerHTML = `<span>${story.icon}</span> <span>${cleanTitle}</span>`;
       chip.addEventListener('click', () => {
         this.selectStory(idx);
       });
@@ -1977,7 +2082,9 @@ class VietnameseApp {
       if (this.readingScoreEl) this.readingScoreEl.textContent = this.readingScore;
 
       window.rewards.addStars(1, "Bé trả lời đúng câu hỏi đọc hiểu!");
-      const praiseMsg = `Đúng rồi bé ơi! ${q.explain}`;
+      window.rewards.recordActivity('vnScore', 1);
+      const alreadyPraised = /^\s*(Đúng rồi|Chính xác|Tuyệt vời|Bé giỏi|Bé ngoan|Bé thật|Xuất sắc|Hoan hô)/i.test(q.explain);
+      const praiseMsg = alreadyPraised ? q.explain : `Đúng rồi bé ơi! ${q.explain}`;
       window.soundSys.speakThen(praiseMsg, () => {
         if (this.currentStoryQuestionIndex + 1 < story.questions.length) {
           this.currentStoryQuestionIndex++;

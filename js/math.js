@@ -14,7 +14,7 @@ class MathApp {
 
     this.initElements();
     this.attachEvents();
-    this.loadQuestion();
+    this.loadQuestion(false);
   }
 
   initElements() {
@@ -74,7 +74,7 @@ class MathApp {
     return this.emojis[Math.floor(Math.random() * this.emojis.length)];
   }
 
-  loadQuestion() {
+  loadQuestion(autoSpeak = true) {
     this.feedback.className = 'feedback-box';
     this.feedback.textContent = '';
     this.aArea.innerHTML = '';
@@ -93,6 +93,9 @@ class MathApp {
       case 'math-split':
         this.generateSplitQuestion();
         break;
+      case 'math-tens':
+        this.generateTensQuestion();
+        break;
       case 'math-addition':
         this.generateAdditionQuestion();
         break;
@@ -101,6 +104,9 @@ class MathApp {
         break;
       case 'math-shapes':
         this.generateShapesQuestion();
+        break;
+      case 'math-measurement':
+        this.generateMeasurementQuestion();
         break;
       case 'math-clock':
         this.generateClockQuestion();
@@ -112,7 +118,7 @@ class MathApp {
         this.generateCountingQuestion();
     }
 
-    this.renderQuestion();
+    this.renderQuestion(autoSpeak);
   }
 
   // 1. Bé Tập Đếm (Phạm vi 1 - 20)
@@ -506,16 +512,25 @@ class MathApp {
       const hourAngle = (hour % 12) * 30;
 
       const routines = {
-        6: 'Bé dậy tập thể dục',
-        7: 'Bé vào lớp học',
-        8: 'Bé học bài cùng cô',
-        11: 'Bé ăn cơm trưa',
-        16: 'Bé tan học về nhà',
-        19: 'Cả nhà ăn cơm tối',
-        20: 'Bé ngồi vào bàn học bài',
-        21: 'Bé đi ngủ ngon'
+        4: '4 giờ chiều - Bé tan học về nhà',
+        6: '6 giờ sáng - Bé dậy tập thể dục',
+        7: '7 giờ sáng - Bé vào lớp học',
+        8: '8 giờ sáng - Bé học bài cùng cô',
+        9: '9 giờ tối - Bé đi ngủ ngon',
+        11: '11 giờ trưa - Bé ăn cơm trưa',
+        12: '12 giờ trưa - Bé nghỉ trưa'
       };
       const noteHint = routines[hour] ? `<div style="font-size:0.95rem; color:#475569; margin-top:6px;">🕒 (${routines[hour]})</div>` : '';
+
+      // Generate all 12 clock numbers using trigonometry
+      let clockNumbersSvg = '';
+      for (let num = 1; num <= 12; num++) {
+        const angleRad = (num * 30 * Math.PI) / 180;
+        const nx = (100 + 69 * Math.sin(angleRad)).toFixed(1);
+        const ny = (100 - 69 * Math.cos(angleRad) + 5.5).toFixed(1);
+        const isMain = (num % 3 === 0);
+        clockNumbersSvg += `<text x="${nx}" y="${ny}" font-size="${isMain ? '18' : '14'}" font-weight="${isMain ? '800' : '700'}" text-anchor="middle" fill="${isMain ? '#1e293b' : '#475569'}">${num}</text>`;
+      }
 
       // SVG clock face
       const clockSvg = `
@@ -523,11 +538,8 @@ class MathApp {
           <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#4361ee" stroke-width="8" />
           <circle cx="100" cy="100" r="82" fill="#f8fafc" />
           
-          <!-- Number indicators -->
-          <text x="100" y="32" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e293b">12</text>
-          <text x="170" y="106" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e293b">3</text>
-          <text x="100" y="178" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e293b">6</text>
-          <text x="30" y="106" font-size="18" font-weight="bold" text-anchor="middle" fill="#1e293b">9</text>
+          <!-- All 12 Hour Numbers -->
+          ${clockNumbersSvg}
 
           <!-- Center pin -->
           <circle cx="100" cy="100" r="6" fill="#d90429" />
@@ -623,6 +635,173 @@ class MathApp {
         choices: choices,
         correctAnswer: item.ans,
         praise: item.praise
+      };
+    }
+  }
+
+  // 8b. Chục và Đơn vị (SGK Toán 1 Tập 2)
+  generateTensQuestion() {
+    this.levelTag.textContent = "Chủ đề: Chục và Đơn vị (Số có 2 chữ số)";
+    const tens = this.randomInt(1, 5);
+    const ones = this.randomInt(0, 9);
+    const number = tens * 10 + ones;
+
+    const bundlesHtml = Array(tens).fill(`<div class="ten-bundle" title="1 chục = 10 đơn vị"><span>10</span></div>`).join('');
+    const onesHtml = ones > 0
+      ? `<div class="ones-group">${Array(ones).fill(`<span class="unit-dot"></span>`).join('')}</div>`
+      : `<div class="ones-empty">(0 đơn vị)</div>`;
+
+    const askNumber = Math.random() < 0.5;
+    if (askNumber) {
+      const choices = [number];
+      while (choices.length < 4) {
+        const altT = this.randomInt(1, 5);
+        const altU = this.randomInt(0, 9);
+        const alt = altT * 10 + altU;
+        if (!choices.includes(alt)) choices.push(alt);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      this.currentQuestion = {
+        html: `
+          <div class="math-prompt-hint">Mỗi bó xanh là <strong>1 chục (10)</strong>, mỗi chấm cam là <strong>1 đơn vị</strong>:</div>
+          <div class="tens-visual-wrap">
+            <div class="tens-group">${bundlesHtml}</div>
+            ${onesHtml}
+          </div>
+          <div class="math-question-text">Số gồm <strong>${tens} chục</strong> và <strong>${ones} đơn vị</strong> là số mấy?</div>
+        `,
+        speechText: `Số gồm ${tens} chục và ${ones} đơn vị là số mấy vậy bé?`,
+        choices: choices,
+        correctAnswer: number,
+        praise: `Chính xác rồi nè! ${tens} chục và ${ones} đơn vị ghép thành số ${number} nhé!`
+      };
+    } else {
+      const correctStr = `${tens} chục và ${ones} đơn vị`;
+      const choices = [correctStr];
+      while (choices.length < 4) {
+        const wrongT = this.randomInt(1, 5);
+        const wrongU = this.randomInt(0, 9);
+        const str = `${wrongT} chục và ${wrongU} đơn vị`;
+        if (!choices.includes(str)) choices.push(str);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      this.currentQuestion = {
+        html: `
+          <div class="math-prompt-hint">Bé hãy tách số này thành Chục và Đơn vị nhé:</div>
+          <div class="single-number-badge">${number}</div>
+          <div class="math-question-text">Số <strong>${number}</strong> gồm mấy chục và mấy đơn vị?</div>
+        `,
+        speechText: `Số ${number} gồm mấy chục và mấy đơn vị vậy bé?`,
+        choices: choices,
+        correctAnswer: correctStr,
+        praise: `Giỏi quá! Số ${number} gồm ${tens} chục và ${ones} đơn vị nè!`
+      };
+    }
+  }
+
+  // 8c. Đo độ dài (Đơn vị xăng-ti-mét cm - SGK Toán 1 Tập 2)
+  generateMeasurementQuestion() {
+    this.levelTag.textContent = "Chủ đề: Đo độ dài (Đơn vị xăng-ti-mét cm)";
+    const isRuler = Math.random() < 0.65;
+
+    if (isRuler) {
+      const objects = [
+        { name: 'bút chì', icon: '✏️', color: '#f59e0b' },
+        { name: 'cục tẩy', icon: '🧽', color: '#38bdf8' },
+        { name: 'chiếc lá', icon: '🍃', color: '#22c55e' },
+        { name: 'cây kem', icon: '🍦', color: '#ec4899' },
+        { name: 'bút sáp màu', icon: '🖍️', color: '#a855f7' }
+      ];
+      const obj = objects[Math.floor(Math.random() * objects.length)];
+      const len = this.randomInt(2, 10);
+
+      // Build SVG ruler from 0 to 12 cm
+      const startX = 28;
+      const unitW = 30;
+      let ticksSvg = '';
+      for (let cm = 0; cm <= 12; cm++) {
+        const x = startX + cm * unitW;
+        ticksSvg += `<line x1="${x}" y1="70" x2="${x}" y2="92" stroke="#1e293b" stroke-width="2" />`;
+        ticksSvg += `<text x="${x}" y="112" font-size="13" font-weight="800" text-anchor="middle" fill="#1e293b">${cm}</text>`;
+        if (cm < 12) {
+          ticksSvg += `<line x1="${x + unitW / 2}" y1="70" x2="${x + unitW / 2}" y2="82" stroke="#64748b" stroke-width="1.2" />`;
+        }
+      }
+      const barWidth = len * unitW;
+      const rulerSvg = `
+        <div class="ruler-visual-wrap">
+          <svg width="420" height="128" viewBox="0 0 420 128" style="max-width: 100%; height: auto;">
+            <!-- Object measured bar -->
+            <rect x="${startX}" y="28" width="${barWidth}" height="28" rx="10" fill="${obj.color}" stroke="#ffffff" stroke-width="2" />
+            <text x="${startX + barWidth / 2}" y="48" font-size="20" text-anchor="middle">${obj.icon}</text>
+            <!-- Guide dashed line from end -->
+            <line x1="${startX + barWidth}" y1="56" x2="${startX + barWidth}" y2="70" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="4 3" />
+            <circle cx="${startX + barWidth}" cy="70" r="3.5" fill="#ef4444" />
+            <!-- Ruler body -->
+            <rect x="14" y="70" width="392" height="50" rx="8" fill="#fef08a" stroke="#d97706" stroke-width="3" />
+            ${ticksSvg}
+            <text x="400" y="112" font-size="11" font-weight="800" text-anchor="end" fill="#b45309">cm</text>
+          </svg>
+        </div>
+      `;
+
+      const choices = [`${len} cm`];
+      while (choices.length < 4) {
+        const wrong = Math.max(1, Math.min(12, len + this.randomInt(-3, 3)));
+        const str = `${wrong} cm`;
+        if (!choices.includes(str)) choices.push(str);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      this.currentQuestion = {
+        html: `
+          <div class="math-prompt-hint">Đặt một đầu ${obj.name} ở vạch số <strong>0</strong>. Xem đầu kia chỉ vào vạch mấy nhé:</div>
+          ${rulerSvg}
+          <div class="math-question-text">${obj.icon} ${obj.name.charAt(0).toUpperCase() + obj.name.slice(1)} dài bao nhiêu xăng-ti-mét (cm)?</div>
+        `,
+        speechText: `Bé nhìn thước kẻ xem ${obj.name} dài bao nhiêu xăng ti mét nhé!`,
+        choices: choices,
+        correctAnswer: `${len} cm`,
+        praise: `Chính xác rồi bé ơi! ${obj.name} dài đúng ${len} xăng ti mét nhé!`
+      };
+    } else {
+      const isAdd = Math.random() < 0.5;
+      let a, b, ans, op, wordOp;
+      if (isAdd) {
+        a = this.randomInt(2, 10);
+        b = this.randomInt(2, 18 - a);
+        ans = a + b;
+        op = '+';
+        wordOp = 'cộng';
+      } else {
+        a = this.randomInt(6, 18);
+        b = this.randomInt(1, a - 1);
+        ans = a - b;
+        op = '-';
+        wordOp = 'trừ';
+      }
+
+      const choices = [`${ans} cm`];
+      while (choices.length < 4) {
+        const wrong = Math.max(1, ans + this.randomInt(-3, 3));
+        const str = `${wrong} cm`;
+        if (!choices.includes(str)) choices.push(str);
+      }
+      choices.sort(() => Math.random() - 0.5);
+
+      this.currentQuestion = {
+        html: `
+          <div class="math-prompt-hint">Bé hãy tính phép tính với đơn vị đo độ dài (cm):</div>
+          <div class="math-question-text" style="font-size: 2.9rem; margin: 20px 0;">
+            ${a} cm ${op} ${b} cm = ?
+          </div>
+        `,
+        speechText: `${a} xăng ti mét ${wordOp} ${b} xăng ti mét bằng mấy xăng ti mét vậy bé?`,
+        choices: choices,
+        correctAnswer: `${ans} cm`,
+        praise: `Tuyệt vời! ${a} xăng ti mét ${wordOp} ${b} xăng ti mét bằng ${ans} xăng ti mét nè!`
       };
     }
   }
@@ -738,6 +917,42 @@ class MathApp {
         say: "Mẹ mua 3 kg thịt heo và 4 kg cá tươi. Hỏi mẹ mua tất cả mấy ký thực phẩm vậy bé?",
         ans: 7,
         formula: "3 + 4 = 7"
+      },
+      {
+        text: "Bạn Mai gấp được 6 chiếc máy bay giấy ✈️, bạn Hà gấp được 3 chiếc máy bay giấy. Hỏi cả hai bạn gấp được tất cả bao nhiêu chiếc?",
+        say: "Mai gấp 6 máy bay giấy, Hà gấp 3 máy bay giấy. Hỏi cả hai bạn gấp được tất cả bao nhiêu chiếc?",
+        ans: 9,
+        formula: "6 + 3 = 9"
+      },
+      {
+        text: "Trong rổ có 14 quả trứng gà 🥚, mẹ lấy 4 quả để làm bánh. Hỏi trong rổ còn lại bao nhiêu quả trứng?",
+        say: "Trong rổ có 14 quả trứng gà, mẹ lấy 4 quả làm bánh. Hỏi còn lại bao nhiêu quả trứng?",
+        ans: 10,
+        formula: "14 - 4 = 10"
+      },
+      {
+        text: "Trên bãi cỏ có 5 chú cừu trắng 🐑 và 5 chú cừu nâu. Hỏi trên bãi cỏ có tất cả bao nhiêu chú cừu?",
+        say: "Trên bãi cỏ có 5 chú cừu trắng và 5 chú cừu nâu. Hỏi có tất cả bao nhiêu chú cừu?",
+        ans: 10,
+        formula: "5 + 5 = 10"
+      },
+      {
+        text: "Bé có 16 chiếc nhãn vở 📒, bé đã dán 6 chiếc lên sách. Hỏi bé còn lại bao nhiêu chiếc nhãn vở?",
+        say: "Bé có 16 chiếc nhãn vở, đã dán 6 chiếc. Hỏi bé còn lại bao nhiêu chiếc nhãn vở?",
+        ans: 10,
+        formula: "16 - 6 = 10"
+      },
+      {
+        text: "Bố trồng 7 cây hoa hồng 🌹 và 6 cây hoa cúc 🌼 trong vườn. Hỏi bố trồng tất cả bao nhiêu cây hoa?",
+        say: "Bố trồng 7 cây hoa hồng và 6 cây hoa cúc. Hỏi bố trồng tất cả bao nhiêu cây hoa?",
+        ans: 13,
+        formula: "7 + 6 = 13"
+      },
+      {
+        text: "Trong bến xe có 12 chiếc ô tô 🚌, có 5 chiếc ô tô rời bến đi. Hỏi trong bến còn lại bao nhiêu chiếc ô tô?",
+        say: "Trong bến có 12 chiếc ô tô, 5 chiếc rời bến. Hỏi còn lại bao nhiêu chiếc ô tô?",
+        ans: 7,
+        formula: "12 - 5 = 7"
       }
     ];
 
@@ -764,7 +979,7 @@ class MathApp {
     };
   }
 
-  renderQuestion() {
+  renderQuestion(autoSpeak = true) {
     this.qArea.innerHTML = this.currentQuestion.html;
 
     this.currentQuestion.choices.forEach(choice => {
@@ -780,12 +995,15 @@ class MathApp {
       window.soundSys.preloadAudio(this.currentQuestion.praise);
     }
 
-    // Automatically speak question prompt when question loads
-    setTimeout(() => {
-      if (this.currentQuestion && this.currentQuestion.speechText) {
-        window.soundSys.speak(this.currentQuestion.speechText);
-      }
-    }, 250);
+    // Automatically speak question prompt only when math tab is visible
+    const mathTab = document.getElementById('tab-math');
+    if (autoSpeak && mathTab && mathTab.classList.contains('active')) {
+      setTimeout(() => {
+        if (this.currentQuestion && this.currentQuestion.speechText) {
+          window.soundSys.speak(this.currentQuestion.speechText);
+        }
+      }, 250);
+    }
   }
 
   handleAnswer(selected, buttonEl) {

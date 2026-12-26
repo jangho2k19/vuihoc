@@ -29,6 +29,8 @@ class RewardManager {
       { id: 'memory_ace', icon: '🧠', title: 'Trí Nhớ Siêu Phàm', desc: 'Hoàn thành bàn lật thẻ động vật', condition: (s) => (s.memoryWon || 0) >= 1 },
       { id: 'little_artist', icon: '🎨', title: 'Họa Sĩ Tí Hon', desc: 'Lưu thành công một bức tranh bé vẽ', condition: (s) => (s.drawingsSaved || 0) >= 1 },
       { id: 'lucky_spinner', icon: '🎡', title: 'Bé May Mắn', desc: 'Quay vòng quay may mắn rinh quà', condition: (s) => (s.spinsCount || 0) >= 1 },
+      { id: 'whack_hero', icon: '🔨', title: 'Cao Thủ Đập Chuột', desc: 'Đạt từ 8 điểm trong trò Đập Chuột Nhanh', condition: (s) => (s.whackHighScore || 0) >= 8 },
+      { id: 'catch_star', icon: '🧺', title: 'Tay Hứng Siêu Đỉnh', desc: 'Đạt từ 8 điểm trong trò Hứng Quả Vui', condition: (s) => (s.catchHighScore || 0) >= 8 },
       { id: 'star_champion', icon: '👑', title: 'Đại Sứ Sao Vàng', desc: 'Thu thập được 50 ngôi sao may mắn', condition: (s) => s.stars >= 50 }
     ];
 
@@ -73,6 +75,8 @@ class RewardManager {
           scienceScore: 0,
           musicSongsCompleted: 0,
           balloonHighScore: parsed.balloonHighScore || 0,
+          whackHighScore: 0,
+          catchHighScore: 0,
           memoryWon: parsed.memoryWon || 0,
           drawingsSaved: parsed.drawingsSaved || 0,
           spinsCount: 0,
@@ -91,6 +95,8 @@ class RewardManager {
       scienceScore: 0,
       musicSongsCompleted: 0,
       balloonHighScore: 0,
+      whackHighScore: 0,
+      catchHighScore: 0,
       memoryWon: 0,
       drawingsSaved: 0,
       spinsCount: 0,
@@ -341,22 +347,23 @@ class RewardManager {
     // Pointer is at the top (270 degrees in canvas coordinates)
     const extraSpins = 5 + Math.floor(Math.random() * 3); // 5 to 7 full rotations
     const targetSliceCenterDeg = (winningIndex * sliceAngle) + (sliceAngle / 2);
-    const finalAngle = (extraSpins * 360) + (270 - targetSliceCenterDeg);
-
-    const startRot = this.wheelRotation % 360;
-    const totalRotation = startRot + finalAngle;
+    const startRot = this.wheelRotation;
+    const currentMod = ((startRot % 360) + 360) % 360;
+    const desiredEndMod = ((270 - targetSliceCenterDeg) % 360 + 360) % 360;
+    const diff = ((desiredEndMod - currentMod) + 360) % 360;
+    const spinDelta = (extraSpins * 360) + diff;
     const duration = 4000;
     const startTime = performance.now();
 
     // Audio click ticker
-    let lastTickAngle = 0;
+    let lastTickAngle = startRot;
 
     const animate = (now) => {
       const elapsed = now - startTime;
       const progress = Math.min(1, elapsed / duration);
       // Ease out cubic
       const ease = 1 - Math.pow(1 - progress, 3);
-      const currentDeg = startRot + (finalAngle * ease);
+      const currentDeg = startRot + (spinDelta * ease);
 
       this.wheelRotation = currentDeg;
       this.drawWheel((currentDeg * Math.PI) / 180);

@@ -125,8 +125,40 @@ class EnglishApp {
         { word: 'Robot', ipa: '/ˈrəʊ.bɒt/', vn: 'Người máy', icon: '🤖', sample: 'A cool robot' },
         { word: 'Bike', ipa: '/baɪk/', vn: 'Xe đạp', icon: '🚲', sample: 'Ride a bike' },
         { word: 'Boat', ipa: '/bəʊt/', vn: 'Thuyền buồm', icon: '⛵', sample: 'A toy boat' }
+      ],
+      weather: [
+        { word: 'Sunny', ipa: '/ˈsʌn.i/', vn: 'Trời nắng', icon: '☀️', sample: 'It is sunny today' },
+        { word: 'Rainy', ipa: '/ˈreɪ.ni/', vn: 'Trời mưa', icon: '🌧️', sample: 'It is rainy' },
+        { word: 'Cloudy', ipa: '/ˈklaʊ.di/', vn: 'Nhiều mây', icon: '☁️', sample: 'A cloudy sky' },
+        { word: 'Windy', ipa: '/ˈwɪn.di/', vn: 'Có gió', icon: '💨', sample: 'A windy day' },
+        { word: 'Snowy', ipa: '/ˈsnəʊ.i/', vn: 'Có tuyết', icon: '❄️', sample: 'Cold and snowy' },
+        { word: 'Rainbow', ipa: '/ˈreɪn.bəʊ/', vn: 'Cầu vồng', icon: '🌈', sample: 'A bright rainbow' },
+        { word: 'Hot', ipa: '/hɒt/', vn: 'Nóng bức', icon: '🥵', sample: 'Summer is hot' },
+        { word: 'Cold', ipa: '/kəʊld/', vn: 'Lạnh giá', icon: '🥶', sample: 'Winter is cold' }
+      ],
+      vehicles: [
+        { word: 'Car', ipa: '/kɑːr/', vn: 'Xe ô tô', icon: '🚗', sample: 'A red car' },
+        { word: 'Bus', ipa: '/bʌs/', vn: 'Xe buýt', icon: '🚌', sample: 'Take the bus' },
+        { word: 'Bike', ipa: '/baɪk/', vn: 'Xe đạp', icon: '🚲', sample: 'Ride my bike' },
+        { word: 'Train', ipa: '/treɪn/', vn: 'Tàu hỏa', icon: '🚂', sample: 'A long train' },
+        { word: 'Plane', ipa: '/pleɪn/', vn: 'Máy bay', icon: '✈️', sample: 'Plane in the sky' },
+        { word: 'Ship', ipa: '/ʃɪp/', vn: 'Tàu thủy', icon: '🚢', sample: 'A big ship' },
+        { word: 'Truck', ipa: '/trʌk/', vn: 'Xe tải', icon: '🚚', sample: 'A yellow truck' },
+        { word: 'Rocket', ipa: '/ˈrɒk.ɪt/', vn: 'Tên lửa', icon: '🚀', sample: 'Go to the moon' }
+      ],
+      nature: [
+        { word: 'Tree', ipa: '/triː/', vn: 'Cái cây', icon: '🌳', sample: 'A green tree' },
+        { word: 'Flower', ipa: '/ˈflaʊ.ər/', vn: 'Bông hoa', icon: '🌸', sample: 'A pretty flower' },
+        { word: 'Leaf', ipa: '/liːf/', vn: 'Chiếc lá', icon: '🍃', sample: 'A small leaf' },
+        { word: 'Star', ipa: '/stɑːr/', vn: 'Ngôi sao', icon: '⭐', sample: 'A shining star' },
+        { word: 'Moon', ipa: '/muːn/', vn: 'Mặt trăng', icon: '🌙', sample: 'The bright moon' },
+        { word: 'River', ipa: '/ˈrɪv.ər/', vn: 'Dòng sông', icon: '🏞️', sample: 'A blue river' },
+        { word: 'Mountain', ipa: '/ˈmaʊn.tɪn/', vn: 'Ngọn núi', icon: '⛰️', sample: 'A high mountain' },
+        { word: 'Grass', ipa: '/ɡrɑːs/', vn: 'Bãi cỏ', icon: '🌿', sample: 'Soft green grass' }
       ]
     };
+
+    this.lastQuizWord = null;
 
     this.initElements();
     this.attachEvents();
@@ -141,7 +173,7 @@ class EnglishApp {
   }
 
   switchTheme(themeId, updateRoute = true) {
-    if (!themeId) themeId = 'alphabet';
+    if (!themeId || !this.themesData[themeId]) themeId = 'phonics';
     const themeBtns = document.querySelectorAll('#englishThemeNav .sub-btn');
     themeBtns.forEach(b => b.classList.toggle('active', b.dataset.theme === themeId));
     this.currentTheme = themeId;
@@ -232,7 +264,10 @@ class EnglishApp {
     if (!this.quizContainer) return;
 
     const list = this.themesData[this.currentTheme] || this.themesData.phonics;
-    const correctItem = list[Math.floor(Math.random() * list.length)];
+    let pool = list.filter(item => item.word !== this.lastQuizWord);
+    if (pool.length === 0) pool = list;
+    const correctItem = pool[Math.floor(Math.random() * pool.length)];
+    this.lastQuizWord = correctItem.word;
 
     // Pick 3 distractors
     const choices = [correctItem];

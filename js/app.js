@@ -41,6 +41,8 @@ class MainApp {
     window.musicApp = new MusicApp();
     window.balloonGame = new BalloonGame();
     window.memoryGame = new MemoryGame();
+    window.whackGame = new WhackGame();
+    window.catchGame = new CatchGame();
     window.drawingApp = new DrawingApp();
 
     // Restore initial route on page load / refresh
@@ -245,10 +247,22 @@ class MainApp {
 
     if (!force && this.currentTab === targetId && !subId) return;
 
-    // Immediately stop any active speech or story reading when navigating
+    // Immediately stop any active speech, demos, or timed games when navigating
     if (window.soundSys) window.soundSys.stop();
     if (window.vnApp && typeof window.vnApp.stopFullStory === 'function') {
       window.vnApp.stopFullStory();
+    }
+    if (window.musicApp && typeof window.musicApp.stopDemoSong === 'function') {
+      window.musicApp.stopDemoSong();
+    }
+    if (window.balloonGame && typeof window.balloonGame.stopGame === 'function') {
+      window.balloonGame.stopGame();
+    }
+    if (window.whackGame && typeof window.whackGame.stopGame === 'function') {
+      window.whackGame.stopGame();
+    }
+    if (window.catchGame && typeof window.catchGame.stopGame === 'function') {
+      window.catchGame.stopGame();
     }
 
     if (!skipSound && window.soundSys) {

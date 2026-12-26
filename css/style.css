@@ -5073,4 +5073,430 @@ body.night-mode .voice-btn {
   }
 }
 
+/* ========================================================
+   UPGRADE v2.7: NEW LESSONS & NEW GAMES STYLES
+   Math Tens/Units & Ruler, Memory Controls, Whack-a-Mole,
+   Fruit Catch Game (Day + Night Mode + Responsive)
+   ======================================================== */
+
+/* --- Math: Tens & Units visual blocks --- */
+.tens-visual-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 18px;
+  margin: 14px auto;
+  max-width: 640px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+}
+
+.tens-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.ten-bundle {
+  width: 58px;
+  height: 76px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  border-radius: 12px;
+  border: 3px solid #93c5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #1e40af;
+}
+
+.ones-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 170px;
+  justify-content: center;
+  align-items: center;
+}
+
+.unit-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  border: 2px solid #fed7aa;
+  box-shadow: 0 3px 0 #c2410c;
+  display: inline-block;
+}
+
+.ones-empty {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* --- Math: SVG Ruler visual --- */
+.ruler-visual-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  margin: 12px auto;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 18px;
+  max-width: 480px;
+  overflow-x: auto;
+}
+
+/* --- Memory Game controls bar --- */
+.memory-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 auto 18px;
+  padding: 12px 20px;
+  max-width: 680px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.memory-controls-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #334155;
+  font-size: 1rem;
+}
+
+.memory-grid.grid-8-pairs {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* --- Home Feature Cards & Hero Accents for New Games --- */
+.whack-card {
+  border-top: 6px solid #f97316;
+}
+.whack-card .card-badge {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.catch-card {
+  border-top: 6px solid #10b981;
+}
+.catch-card .card-badge {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.whack-hero {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-left: 8px solid #f97316;
+}
+
+.catch-hero {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-left: 8px solid #10b981;
+}
+
+/* --- Whack-a-Mole Game --- */
+.whack-game-container {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.whack-board-wrap {
+  position: relative;
+  min-height: 390px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 55%, #22c55e 100%);
+  border: 4px solid #16a34a;
+  padding: 22px;
+}
+
+.whack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.mole-hole {
+  position: relative;
+  height: 112px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  border-radius: 18px;
+  touch-action: manipulation;
+}
+
+.mole-dirt {
+  position: absolute;
+  bottom: 0;
+  width: 92%;
+  height: 30px;
+  background: radial-gradient(ellipse at center, #78350f 0%, #451a03 100%);
+  border-radius: 50%;
+  border: 3px solid #92400e;
+  z-index: 2;
+  box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.45);
+}
+
+.mole-character {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(115%);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding-bottom: 12px;
+}
+
+.mole-hole.up .mole-character {
+  transform: translateY(0%);
+}
+
+.mole-sign {
+  background: #ffffff;
+  color: #1e293b;
+  border: 3px solid #f59e0b;
+  border-radius: 12px;
+  padding: 2px 14px;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #d97706;
+  margin-bottom: -4px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.mole-emoji {
+  font-size: 3.1rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.mole-hole.whacked .mole-character {
+  transform: translateY(115%) scale(0.8);
+}
+
+.mole-hole.wrong-whack {
+  animation: moleShake 0.35s ease;
+}
+
+@keyframes moleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* --- Fruit Catch Game --- */
+.catch-game-container {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.catch-stage {
+  position: relative;
+  height: 410px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 70%, #86efac 70%, #22c55e 100%);
+  border: 4px solid #38bdf8;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.catch-basket {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 4rem;
+  line-height: 1;
+  width: 84px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.22));
+  transition: transform 0.12s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.catch-basket.catch-pop {
+  transform: translateX(-50%) scale(1.25);
+}
+
+.catch-basket.catch-shake {
+  animation: basketShake 0.32s ease;
+}
+
+@keyframes basketShake {
+  0%, 100% { transform: translateX(-50%); }
+  25% { transform: translateX(calc(-50% - 10px)); }
+  75% { transform: translateX(calc(-50% + 10px)); }
+}
+
+.falling-item {
+  position: absolute;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #f59e0b;
+  border-radius: 16px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.falling-icon {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.falling-label {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.catch-controls-mobile {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.catch-arrow-btn {
+  min-width: 150px;
+  font-size: 1.1rem;
+  padding: 12px 22px;
+}
+
+/* --- Night Mode overrides for new components --- */
+body.night-mode .tens-visual-wrap {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+body.night-mode .ruler-visual-wrap {
+  background: #292524;
+  border-color: #78350f;
+}
+
+body.night-mode .memory-controls-bar {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+body.night-mode .memory-controls-bar label {
+  color: #e2e8f0;
+}
+
+body.night-mode .whack-game-container,
+body.night-mode .catch-game-container {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+body.night-mode .whack-hero {
+  background: linear-gradient(135deg, #431407 0%, #7c2d12 100%);
+  border-left-color: #fb923c;
+}
+
+body.night-mode .catch-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border-left-color: #34d399;
+}
+
+body.night-mode .whack-board-wrap {
+  background: linear-gradient(180deg, #14532d 0%, #166534 100%);
+  border-color: #15803d;
+}
+
+body.night-mode .catch-stage {
+  background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 70%, #14532d 70%, #166534 100%);
+  border-color: #0284c7;
+}
+
+body.night-mode .mole-sign,
+body.night-mode .falling-item {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #fbbf24;
+}
+
+body.night-mode .falling-label {
+  color: #f8fafc;
+}
+
+/* --- Responsive rules for new games --- */
+@media (max-width: 768px) {
+  .whack-board-wrap {
+    padding: 12px;
+    min-height: 340px;
+  }
+  .whack-grid {
+    gap: 10px;
+  }
+  .mole-hole {
+    height: 98px;
+  }
+  .mole-emoji {
+    font-size: 2.5rem;
+  }
+  .mole-sign {
+    font-size: 1.2rem;
+    padding: 2px 10px;
+  }
+  .catch-stage {
+    height: 340px;
+  }
+  .catch-basket {
+    font-size: 3.3rem;
+  }
+  .catch-arrow-btn {
+    min-width: 125px;
+    font-size: 1rem;
+    padding: 10px 16px;
+  }
+  .memory-grid.grid-8-pairs {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+}
+
 

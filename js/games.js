@@ -2,6 +2,8 @@
    GAMES MODULE:
    1. Balloon Pop Game (Bóng bay kì diệu)
    2. Animal Memory Card Game (Lật thẻ trí nhớ)
+   3. Whack-a-Mole Game (Đập Chuột Nhanh)
+   4. Fruit Catch Game (Hứng Quả Vui)
    ======================================================== */
 
 // ---------------- 1. BALLOON POP GAME ----------------
@@ -85,6 +87,15 @@ class BalloonGame {
     }, 1000);
   }
 
+  stopGame() {
+    this.isPlaying = false;
+    this.animLoopRunning = false;
+    if (this.spawnTimer) { clearInterval(this.spawnTimer); this.spawnTimer = null; }
+    if (this.gameTimer) { clearInterval(this.gameTimer); this.gameTimer = null; }
+    this.clearAllBalloons();
+    if (this.startOverlay) this.startOverlay.style.display = 'flex';
+  }
+
   updateLivesDisplay() {
     this.livesEl.textContent = '❤️'.repeat(Math.max(0, this.lives));
   }
@@ -92,40 +103,51 @@ class BalloonGame {
   pickNewTarget() {
     if (this.mode === 'numbers') {
       this.target = String(Math.floor(Math.random() * 10) + 1); // 1-10
+      this.targetDisplay = this.target;
+      this.targetPrompt = `Bé hãy bấm vào bóng số ${this.target} nhé!`;
+    } else if (this.mode === 'math') {
+      const a = Math.floor(Math.random() * 6) + 1; // 1-6
+      const maxB = Math.max(1, 10 - a);
+      const b = Math.floor(Math.random() * maxB) + 1;
+      const sum = a + b;
+      this.target = String(sum);
+      this.targetDisplay = `${a} + ${b} = ?`;
+      this.targetPrompt = `Bé hãy bắn bóng có kết quả của phép tính ${a} cộng ${b} nhé!`;
     } else {
       const letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'X', 'Y'];
       this.target = letters[Math.floor(Math.random() * letters.length)];
+      this.targetDisplay = this.target;
+      this.targetPrompt = `Bé hãy bấm vào bóng chữ ${this.getPhonicName(this.target)} nhé!`;
     }
-    this.targetSymbolEl.textContent = this.target;
+    this.targetSymbolEl.textContent = this.targetDisplay;
 
     // Preload target prompt audio for 0ms instant playback
-    const txt = (this.mode === 'numbers') 
-      ? `Bé hãy bấm vào bóng số ${this.target} nhé!` 
-      : `Bé hãy bấm vào bóng chữ ${this.getPhonicName(this.target)} nhé!`;
     if (window.soundSys && typeof window.soundSys.preloadAudio === 'function') {
-      window.soundSys.preloadAudio(txt);
+      window.soundSys.preloadAudio(this.targetPrompt);
     }
   }
 
   getPhonicName(char) {
     const map = {
-      'A': 'A', 'Ă': 'Á', 'Â': 'Ớ',
+      'A': 'A', 'Ă': 'Ă', 'Â': 'Â',
       'B': 'Bờ', 'C': 'Cờ', 'D': 'Dờ', 'Đ': 'Đờ',
       'E': 'E', 'Ê': 'Ê', 'G': 'Gờ', 'H': 'Hờ',
-      'I': 'I', 'K': 'Cờ', 'L': 'Lờ', 'M': 'Mờ',
+      'I': 'I', 'K': 'Ca', 'L': 'Lờ', 'M': 'Mờ',
       'N': 'Nờ', 'O': 'O', 'Ô': 'Ô', 'Ơ': 'Ơ',
       'P': 'Pờ', 'Q': 'Quờ', 'R': 'Rờ', 'S': 'Sờ',
       'T': 'Tờ', 'U': 'U', 'Ư': 'Ư', 'V': 'Vờ',
-      'X': 'Xờ', 'Y': 'I'
+      'X': 'Xờ', 'Y': 'I dài'
     };
     return map[char] || char;
   }
 
   speakTarget() {
     if (!this.target) return;
-    const txt = (this.mode === 'numbers') 
-      ? `Bé hãy bấm vào bóng số ${this.target} nhé!` 
-      : `Bé hãy bấm vào bóng chữ ${this.getPhonicName(this.target)} nhé!`;
+    const txt = this.targetPrompt || (
+      (this.mode === 'numbers')
+        ? `Bé hãy bấm vào bóng số ${this.target} nhé!`
+        : `Bé hãy bấm vào bóng chữ ${this.getPhonicName(this.target)} nhé!`
+    );
     window.soundSys.speak(txt);
   }
 
@@ -136,7 +158,7 @@ class BalloonGame {
     let symbol = this.target;
     // 35% chance to guarantee current target, 65% random
     if (Math.random() > 0.35) {
-      if (this.mode === 'numbers') {
+      if (this.mode === 'numbers' || this.mode === 'math') {
         symbol = String(Math.floor(Math.random() * 10) + 1);
       } else {
         const letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'X', 'Y'];
@@ -264,6 +286,7 @@ class BalloonGame {
       <div class="mode-select">
         <label><input type="radio" name="balloonMode" value="numbers" ${this.mode === 'numbers' ? 'checked' : ''}> Học Đếm Số (1 - 10)</label>
         <label><input type="radio" name="balloonMode" value="letters" ${this.mode === 'letters' ? 'checked' : ''}> Bảng Chữ Cái (A - Z)</label>
+        <label><input type="radio" name="balloonMode" value="math" ${this.mode === 'math' ? 'checked' : ''}> Phép Cộng Nhanh (1 - 10)</label>
       </div>
       <button class="btn-primary" id="btnPlayAgainBalloon">🔄 Chơi lại ngay!</button>
     `;
@@ -291,15 +314,45 @@ class MemoryGame {
     this.pairsEl = document.getElementById('memoryPairsFound');
     this.movesEl = document.getElementById('memoryMoves');
     this.btnReset = document.getElementById('btnResetMemory');
+    this.themeSelect = document.getElementById('memoryThemeSelect');
+    this.pairsSelect = document.getElementById('memoryPairsSelect');
 
-    this.animals = [
-      { name: 'Mèo con', icon: '🐱' },
-      { name: 'Cún con', icon: '🐶' },
-      { name: 'Thỏ trắng', icon: '🐰' },
-      { name: 'Gấu trúc', icon: '🐼' },
-      { name: 'Sư tử', icon: '🦁' },
-      { name: 'Chú voi', icon: '🐘' }
-    ];
+    this.themes = {
+      animals: [
+        { name: 'Mèo con', icon: '🐱' },
+        { name: 'Cún con', icon: '🐶' },
+        { name: 'Thỏ trắng', icon: '🐰' },
+        { name: 'Gấu trúc', icon: '🐼' },
+        { name: 'Sư tử', icon: '🦁' },
+        { name: 'Chú voi', icon: '🐘' },
+        { name: 'Khỉ nhỏ', icon: '🐵' },
+        { name: 'Chú ếch', icon: '🐸' }
+      ],
+      fruits: [
+        { name: 'Quả táo', icon: '🍎' },
+        { name: 'Quả chuối', icon: '🍌' },
+        { name: 'Quả cam', icon: '🍊' },
+        { name: 'Dưa hấu', icon: '🍉' },
+        { name: 'Dâu tây', icon: '🍓' },
+        { name: 'Quả nho', icon: '🍇' },
+        { name: 'Quả xoài', icon: '🥭' },
+        { name: 'Quả dứa', icon: '🍍' }
+      ],
+      vehicles: [
+        { name: 'Ô tô', icon: '🚗' },
+        { name: 'Xe buýt', icon: '🚌' },
+        { name: 'Tàu hỏa', icon: '🚂' },
+        { name: 'Máy bay', icon: '✈️' },
+        { name: 'Tàu thủy', icon: '🚢' },
+        { name: 'Xe đạp', icon: '🚲' },
+        { name: 'Tên lửa', icon: '🚀' },
+        { name: 'Xe tải', icon: '🚚' }
+      ]
+    };
+
+    this.currentTheme = 'animals';
+    this.pairCount = 6;
+    this.animals = this.themes.animals.slice(0, this.pairCount);
 
     this.cards = [];
     this.flippedCards = [];
@@ -318,26 +371,47 @@ class MemoryGame {
       });
     }
 
+    if (this.themeSelect) {
+      this.themeSelect.addEventListener('change', (e) => {
+        this.currentTheme = e.target.value || 'animals';
+        window.soundSys.playPop();
+        this.resetGame();
+      });
+    }
+
+    if (this.pairsSelect) {
+      this.pairsSelect.addEventListener('change', (e) => {
+        this.pairCount = parseInt(e.target.value, 10) || 6;
+        window.soundSys.playPop();
+        this.resetGame();
+      });
+    }
+
     // Preload match praises for instant 0ms playback
     if (window.soundSys && typeof window.soundSys.preloadAudio === 'function') {
-      this.animals.forEach(a => {
+      Object.values(this.themes).flat().forEach(a => {
         window.soundSys.preloadAudio(`Tìm thấy một cặp ${a.name} rồi nè bé ơi!`);
       });
-      window.soundSys.preloadAudio(`Hoan hô! Bé đã tìm đủ hết tất cả các cặp con vật rồi nè! Bé giỏi quá chừng luôn!`);
+      window.soundSys.preloadAudio(`Hoan hô! Bé đã tìm đủ hết tất cả các cặp rồi nè! Bé giỏi quá chừng luôn!`);
     }
 
     this.resetGame();
   }
 
   resetGame() {
+    if (!this.grid) return;
+    const pool = this.themes[this.currentTheme] || this.themes.animals;
+    this.animals = pool.slice(0, Math.min(this.pairCount, pool.length));
+
     this.grid.innerHTML = '';
+    this.grid.classList.toggle('grid-8-pairs', this.animals.length === 8);
     this.matchedPairs = 0;
     this.moves = 0;
     this.flippedCards = [];
     this.isLocked = false;
 
-    this.pairsEl.textContent = `0 / ${this.animals.length}`;
-    this.movesEl.textContent = '0';
+    if (this.pairsEl) this.pairsEl.textContent = `0 / ${this.animals.length}`;
+    if (this.movesEl) this.movesEl.textContent = '0';
 
     // Duplicate cards to form pairs
     const deck = [...this.animals, ...this.animals]
@@ -429,6 +503,552 @@ class MemoryGame {
   }
 }
 
+// ---------------- 3. WHACK-A-MOLE GAME (ĐẬP CHUỘT NHANH) ----------------
+class WhackGame {
+  constructor() {
+    this.grid = document.getElementById('whackGrid');
+    this.scoreEl = document.getElementById('whackScore');
+    this.timerEl = document.getElementById('whackTimer');
+    this.livesEl = document.getElementById('whackLives');
+    this.targetEl = document.getElementById('whackTargetText');
+    this.btnSpeak = document.getElementById('btnWhackSpeak');
+    this.startOverlay = document.getElementById('whackStartOverlay');
+    this.btnStart = document.getElementById('btnStartWhackGame');
+
+    this.isPlaying = false;
+    this.score = 0;
+    this.timeLeft = 45;
+    this.lives = 3;
+    this.mode = 'math';
+    this.target = null;
+    this.targetDisplay = '';
+    this.targetPrompt = '';
+    this.spawnTimer = null;
+    this.gameTimer = null;
+    this.hideTimers = [];
+    this.holes = [];
+    this.cycleCount = 0;
+
+    this.letters = ['A', 'Ă', 'Â', 'B', 'C', 'D', 'Đ', 'E', 'Ê', 'G', 'H', 'I', 'K', 'L', 'M', 'N', 'O', 'Ô', 'Ơ', 'P', 'Q', 'R', 'S', 'T', 'U', 'Ư', 'V', 'X', 'Y'];
+
+    this.init();
+  }
+
+  init() {
+    if (this.grid) {
+      this.holes = Array.from(this.grid.querySelectorAll('.mole-hole'));
+      this.holes.forEach(hole => {
+        hole.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          this.handleWhack(hole);
+        });
+      });
+    }
+
+    if (this.btnStart) {
+      this.btnStart.addEventListener('click', () => {
+        const modeRadio = document.querySelector('input[name="whackMode"]:checked');
+        this.mode = modeRadio ? modeRadio.value : 'math';
+        this.startGame();
+      });
+    }
+
+    if (this.btnSpeak) {
+      this.btnSpeak.addEventListener('click', () => {
+        if (this.targetPrompt) window.soundSys.speak(this.targetPrompt);
+      });
+    }
+  }
+
+  startGame() {
+    this.stopGame(false);
+    this.isPlaying = true;
+    this.score = 0;
+    this.timeLeft = 45;
+    this.lives = 3;
+    this.cycleCount = 0;
+
+    if (this.scoreEl) this.scoreEl.textContent = '0';
+    if (this.timerEl) this.timerEl.textContent = '45s';
+    this.updateLivesDisplay();
+    if (this.startOverlay) this.startOverlay.style.display = 'none';
+
+    this.pickNewTarget();
+    window.soundSys.speak(this.targetPrompt);
+
+    this.spawnWave();
+    this.spawnTimer = setInterval(() => {
+      if (this.isPlaying) this.spawnWave();
+    }, 2600);
+
+    this.gameTimer = setInterval(() => {
+      this.timeLeft--;
+      if (this.timerEl) this.timerEl.textContent = `${this.timeLeft}s`;
+      if (this.timeLeft <= 0) {
+        this.endGame('Hết giờ rồi!');
+      }
+    }, 1000);
+  }
+
+  stopGame(showOverlay = true) {
+    this.isPlaying = false;
+    if (this.spawnTimer) { clearInterval(this.spawnTimer); this.spawnTimer = null; }
+    if (this.gameTimer) { clearInterval(this.gameTimer); this.gameTimer = null; }
+    this.hideTimers.forEach(id => clearTimeout(id));
+    this.hideTimers = [];
+    this.holes.forEach(h => {
+      h.classList.remove('up', 'whacked', 'wrong-whack');
+      h.dataset.value = '';
+      h.dataset.hit = '';
+    });
+    if (showOverlay && this.startOverlay) {
+      this.startOverlay.style.display = 'flex';
+    }
+  }
+
+  updateLivesDisplay() {
+    if (this.livesEl) this.livesEl.textContent = '❤️'.repeat(Math.max(0, this.lives));
+  }
+
+  getPhonicName(char) {
+    const map = {
+      'A': 'A', 'Ă': 'Ă', 'Â': 'Â', 'B': 'Bờ', 'C': 'Cờ', 'D': 'Dờ', 'Đ': 'Đờ',
+      'E': 'E', 'Ê': 'Ê', 'G': 'Gờ', 'H': 'Hờ', 'I': 'I', 'K': 'Ca', 'L': 'Lờ',
+      'M': 'Mờ', 'N': 'Nờ', 'O': 'O', 'Ô': 'Ô', 'Ơ': 'Ơ', 'P': 'Pờ', 'Q': 'Quờ',
+      'R': 'Rờ', 'S': 'Sờ', 'T': 'Tờ', 'U': 'U', 'Ư': 'Ư', 'V': 'Vờ', 'X': 'Xờ', 'Y': 'I dài'
+    };
+    return map[char] || char;
+  }
+
+  pickNewTarget() {
+    if (this.mode === 'math') {
+      const a = Math.floor(Math.random() * 6) + 1;
+      const b = Math.floor(Math.random() * (10 - a)) + 1;
+      const sum = a + b;
+      this.target = String(sum);
+      this.targetDisplay = `${a} + ${b} = ?`;
+      this.targetPrompt = `Đập chú chuột mang kết quả của ${a} cộng ${b} nhé!`;
+    } else {
+      const ch = this.letters[Math.floor(Math.random() * this.letters.length)];
+      this.target = ch;
+      this.targetDisplay = ch;
+      this.targetPrompt = `Đập chú chuột mang chữ ${this.getPhonicName(ch)} nhé!`;
+    }
+    if (this.targetEl) this.targetEl.textContent = this.targetDisplay;
+  }
+
+  spawnWave() {
+    if (!this.isPlaying || this.holes.length === 0) return;
+
+    this.holes.forEach(h => {
+      h.classList.remove('up', 'whacked', 'wrong-whack');
+      h.dataset.value = '';
+      h.dataset.hit = '';
+    });
+
+    const indices = [...Array(this.holes.length).keys()].sort(() => Math.random() - 0.5);
+    const count = Math.random() < 0.5 ? 2 : 3;
+    const chosen = indices.slice(0, count);
+
+    // Guarantee target mole appears every wave
+    const values = [this.target];
+    while (values.length < count) {
+      let d;
+      if (this.mode === 'math') {
+        d = String(Math.floor(Math.random() * 10) + 1);
+      } else {
+        d = this.letters[Math.floor(Math.random() * this.letters.length)];
+      }
+      if (!values.includes(d)) values.push(d);
+    }
+    values.sort(() => Math.random() - 0.5);
+
+    chosen.forEach((holeIdx, i) => {
+      const hole = this.holes[holeIdx];
+      const sign = hole.querySelector('.mole-sign');
+      if (sign) sign.textContent = values[i];
+      hole.dataset.value = values[i];
+      hole.classList.add('up');
+
+      const hideId = setTimeout(() => {
+        hole.classList.remove('up');
+      }, 2350);
+      this.hideTimers.push(hideId);
+    });
+  }
+
+  handleWhack(hole) {
+    if (!this.isPlaying || !hole.classList.contains('up') || hole.dataset.hit === '1') return;
+    hole.dataset.hit = '1';
+
+    if (hole.dataset.value === this.target) {
+      hole.classList.add('whacked');
+      hole.classList.remove('up');
+      this.score += 1;
+      if (this.scoreEl) this.scoreEl.textContent = this.score;
+      window.soundSys.playCorrect();
+      window.rewards.addStars(1, `Đập trúng chú chuột mang đáp án ${this.target}!`);
+
+      this.pickNewTarget();
+      window.soundSys.speak(this.targetPrompt);
+    } else {
+      hole.classList.add('wrong-whack');
+      window.soundSys.playWrong();
+      this.lives--;
+      this.updateLivesDisplay();
+      setTimeout(() => hole.classList.remove('wrong-whack'), 450);
+
+      if (this.lives <= 0) {
+        this.endGame('Bé hết lượt rồi, cùng chơi lại nhé!');
+      }
+    }
+  }
+
+  endGame(message) {
+    this.stopGame(false);
+    window.rewards.setHighScore('whackHighScore', this.score);
+
+    if (this.startOverlay) {
+      this.startOverlay.style.display = 'flex';
+      this.startOverlay.innerHTML = `
+        <h3>🎉 Trò chơi kết thúc!</h3>
+        <p style="font-size: 1.4rem; color: #b45309; font-weight:800;">Bé đã đập đúng <strong>${this.score}</strong> chú chuột!</p>
+        <p>${message}</p>
+        <div class="mode-select">
+          <label><input type="radio" name="whackMode" value="math" ${this.mode === 'math' ? 'checked' : ''}> ➕ Tính nhẩm nhanh (1 - 10)</label>
+          <label><input type="radio" name="whackMode" value="letters" ${this.mode === 'letters' ? 'checked' : ''}> 🔤 Tìm chữ cái (A - Y)</label>
+        </div>
+        <button class="btn-primary" id="btnPlayAgainWhack">🔄 Chơi lại ngay!</button>
+      `;
+      const btnAgain = document.getElementById('btnPlayAgainWhack');
+      if (btnAgain) {
+        btnAgain.addEventListener('click', () => {
+          const modeRadio = document.querySelector('input[name="whackMode"]:checked');
+          this.mode = modeRadio ? modeRadio.value : 'math';
+          this.startGame();
+        });
+      }
+    }
+
+    if (this.score >= 5) {
+      window.rewards.triggerConfetti(50);
+      window.soundSys.playFanfare();
+    }
+  }
+}
+
+// ---------------- 4. FRUIT CATCH GAME (HỨNG QUẢ VUI) ----------------
+class CatchGame {
+  constructor() {
+    this.stage = document.getElementById('catchStage');
+    this.basket = document.getElementById('catchBasket');
+    this.scoreEl = document.getElementById('catchScore');
+    this.timerEl = document.getElementById('catchTimer');
+    this.livesEl = document.getElementById('catchLives');
+    this.targetEl = document.getElementById('catchTargetText');
+    this.btnSpeak = document.getElementById('btnCatchSpeak');
+    this.startOverlay = document.getElementById('catchStartOverlay');
+    this.btnStart = document.getElementById('btnStartCatchGame');
+    this.btnLeft = document.getElementById('btnCatchLeft');
+    this.btnRight = document.getElementById('btnCatchRight');
+
+    this.isPlaying = false;
+    this.score = 0;
+    this.timeLeft = 45;
+    this.lives = 3;
+    this.mode = 'math';
+    this.target = null;
+    this.targetDisplay = '';
+    this.targetPrompt = '';
+    this.basketPercent = 50;
+    this.items = [];
+    this.spawnTimer = null;
+    this.gameTimer = null;
+    this.rafId = null;
+
+    this.fruitIcons = ['🍎', '🍊', '🍐', '🍑', '🍓', '🥭', '🍒', '🍇'];
+    this.englishPool = [
+      { word: 'Apple', vn: 'Quả táo', icon: '🍎' },
+      { word: 'Banana', vn: 'Quả chuối', icon: '🍌' },
+      { word: 'Cat', vn: 'Con mèo', icon: '🐱' },
+      { word: 'Dog', vn: 'Con chó', icon: '🐶' },
+      { word: 'Star', vn: 'Ngôi sao', icon: '⭐' },
+      { word: 'Sun', vn: 'Mặt trời', icon: '☀️' },
+      { word: 'Car', vn: 'Xe ô tô', icon: '🚗' },
+      { word: 'Fish', vn: 'Con cá', icon: '🐟' },
+      { word: 'Book', vn: 'Quyển sách', icon: '📖' },
+      { word: 'Flower', vn: 'Bông hoa', icon: '🌸' }
+    ];
+
+    this.init();
+  }
+
+  init() {
+    if (this.btnStart) {
+      this.btnStart.addEventListener('click', () => {
+        const modeRadio = document.querySelector('input[name="catchMode"]:checked');
+        this.mode = modeRadio ? modeRadio.value : 'math';
+        this.startGame();
+      });
+    }
+
+    if (this.btnSpeak) {
+      this.btnSpeak.addEventListener('click', () => {
+        if (!this.targetPrompt) return;
+        if (this.mode === 'english') {
+          window.soundSys.speakEnglish(this.target);
+        } else {
+          window.soundSys.speak(this.targetPrompt);
+        }
+      });
+    }
+
+    // Move basket with pointer inside stage
+    if (this.stage) {
+      const moveFromEvent = (e) => {
+        if (!this.isPlaying) return;
+        const rect = this.stage.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const pct = Math.max(8, Math.min(92, (x / rect.width) * 100));
+        this.setBasketPosition(pct);
+      };
+      this.stage.addEventListener('pointermove', (e) => {
+        if (e.buttons === 1 || e.pointerType === 'mouse' || e.pointerType === 'touch') {
+          moveFromEvent(e);
+        }
+      });
+      this.stage.addEventListener('pointerdown', moveFromEvent);
+    }
+
+    // Mobile arrow buttons
+    if (this.btnLeft) {
+      this.btnLeft.addEventListener('click', () => this.moveBasket(-12));
+    }
+    if (this.btnRight) {
+      this.btnRight.addEventListener('click', () => this.moveBasket(12));
+    }
+
+    // Keyboard controls
+    window.addEventListener('keydown', (e) => {
+      if (!this.isPlaying) return;
+      const catchTab = document.getElementById('tab-catch');
+      if (!catchTab || !catchTab.classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); this.moveBasket(-10); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.moveBasket(10); }
+    });
+  }
+
+  moveBasket(deltaPct) {
+    this.setBasketPosition(Math.max(8, Math.min(92, this.basketPercent + deltaPct)));
+  }
+
+  setBasketPosition(pct) {
+    this.basketPercent = pct;
+    if (this.basket) {
+      this.basket.style.left = `${pct}%`;
+    }
+  }
+
+  startGame() {
+    this.stopGame(false);
+    this.isPlaying = true;
+    this.score = 0;
+    this.timeLeft = 45;
+    this.lives = 3;
+    this.setBasketPosition(50);
+
+    if (this.scoreEl) this.scoreEl.textContent = '0';
+    if (this.timerEl) this.timerEl.textContent = '45s';
+    this.updateLivesDisplay();
+    if (this.startOverlay) this.startOverlay.style.display = 'none';
+
+    this.pickNewTarget();
+    this.spawnItem(true);
+
+    this.spawnTimer = setInterval(() => {
+      if (this.isPlaying && this.items.length < 6) {
+        this.spawnItem(Math.random() < 0.45);
+      }
+    }, 1450);
+
+    this.gameTimer = setInterval(() => {
+      this.timeLeft--;
+      if (this.timerEl) this.timerEl.textContent = `${this.timeLeft}s`;
+      if (this.timeLeft <= 0) {
+        this.endGame('Hết giờ rồi!');
+      }
+    }, 1000);
+
+    this.rafId = requestAnimationFrame(() => this.loop());
+  }
+
+  stopGame(showOverlay = true) {
+    this.isPlaying = false;
+    if (this.spawnTimer) { clearInterval(this.spawnTimer); this.spawnTimer = null; }
+    if (this.gameTimer) { clearInterval(this.gameTimer); this.gameTimer = null; }
+    if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+    this.items.forEach(it => { if (it.el && it.el.parentNode) it.el.parentNode.removeChild(it.el); });
+    this.items = [];
+    if (showOverlay && this.startOverlay) {
+      this.startOverlay.style.display = 'flex';
+    }
+  }
+
+  updateLivesDisplay() {
+    if (this.livesEl) this.livesEl.textContent = '❤️'.repeat(Math.max(0, this.lives));
+  }
+
+  pickNewTarget() {
+    if (this.mode === 'math') {
+      const a = Math.floor(Math.random() * 6) + 1;
+      const b = Math.floor(Math.random() * (10 - a)) + 1;
+      const sum = a + b;
+      this.target = String(sum);
+      this.targetDisplay = `${a} + ${b} = ?`;
+      this.targetPrompt = `Hứng quả có kết quả ${a} cộng ${b} nhé!`;
+      if (this.targetEl) this.targetEl.textContent = this.targetDisplay;
+      window.soundSys.speak(this.targetPrompt);
+    } else {
+      const chosen = this.englishPool[Math.floor(Math.random() * this.englishPool.length)];
+      this.target = chosen.word;
+      this.targetDisplay = `${chosen.vn}`;
+      this.targetPrompt = chosen.word;
+      if (this.targetEl) this.targetEl.textContent = this.targetDisplay;
+      window.soundSys.speakEnglish(chosen.word);
+    }
+  }
+
+  spawnItem(forceTarget = false) {
+    if (!this.stage || !this.isPlaying) return;
+
+    let label = this.target;
+    let icon = this.fruitIcons[Math.floor(Math.random() * this.fruitIcons.length)];
+
+    if (this.mode === 'math') {
+      if (!forceTarget) {
+        label = String(Math.floor(Math.random() * 10) + 1);
+      }
+    } else {
+      const pickObj = forceTarget
+        ? (this.englishPool.find(x => x.word === this.target) || this.englishPool[0])
+        : this.englishPool[Math.floor(Math.random() * this.englishPool.length)];
+      label = pickObj.word;
+      icon = pickObj.icon;
+    }
+
+    const el = document.createElement('div');
+    el.className = 'falling-item';
+    el.innerHTML = `<span class="falling-icon">${icon}</span><span class="falling-label">${label}</span>`;
+
+    const leftPct = 8 + Math.random() * 82;
+    el.style.left = `${leftPct}%`;
+    el.style.top = '-70px';
+
+    this.stage.appendChild(el);
+    this.items.push({
+      el,
+      value: label,
+      leftPct,
+      y: -70,
+      speed: 1.8 + Math.random() * 1.1
+    });
+  }
+
+  loop() {
+    if (!this.isPlaying || !this.stage) return;
+
+    const stageH = this.stage.clientHeight;
+    const basketRect = this.basket ? this.basket.getBoundingClientRect() : null;
+
+    for (let i = this.items.length - 1; i >= 0; i--) {
+      const it = this.items[i];
+      it.y += it.speed;
+      it.el.style.top = `${it.y}px`;
+
+      // Check collision with basket
+      if (basketRect) {
+        const ir = it.el.getBoundingClientRect();
+        const hit = !(
+          ir.right < basketRect.left + 8 ||
+          ir.left > basketRect.right - 8 ||
+          ir.bottom < basketRect.top + 8 ||
+          ir.top > basketRect.bottom - 8
+        );
+        if (hit) {
+          if (it.el.parentNode) it.el.parentNode.removeChild(it.el);
+          this.items.splice(i, 1);
+
+          if (it.value === this.target) {
+            this.score += 1;
+            if (this.scoreEl) this.scoreEl.textContent = this.score;
+            window.soundSys.playCorrect();
+            window.rewards.addStars(1, `Hứng đúng ${it.value} rồi!`);
+            if (this.basket) {
+              this.basket.classList.add('catch-pop');
+              setTimeout(() => this.basket.classList.remove('catch-pop'), 260);
+            }
+            this.pickNewTarget();
+          } else {
+            window.soundSys.playWrong();
+            this.lives--;
+            this.updateLivesDisplay();
+            if (this.basket) {
+              this.basket.classList.add('catch-shake');
+              setTimeout(() => this.basket.classList.remove('catch-shake'), 350);
+            }
+            if (this.lives <= 0) {
+              this.endGame('Bé hết lượt rồi, cùng chơi lại nhé!');
+              return;
+            }
+          }
+          continue;
+        }
+      }
+
+      if (it.y > stageH + 40) {
+        if (it.el.parentNode) it.el.parentNode.removeChild(it.el);
+        this.items.splice(i, 1);
+      }
+    }
+
+    this.rafId = requestAnimationFrame(() => this.loop());
+  }
+
+  endGame(message) {
+    this.stopGame(false);
+    window.rewards.setHighScore('catchHighScore', this.score);
+
+    if (this.startOverlay) {
+      this.startOverlay.style.display = 'flex';
+      this.startOverlay.innerHTML = `
+        <h3>🎉 Trò chơi kết thúc!</h3>
+        <p style="font-size: 1.4rem; color: #b45309; font-weight:800;">Bé đã hứng đúng <strong>${this.score}</strong> quả thông minh!</p>
+        <p>${message}</p>
+        <div class="mode-select">
+          <label><input type="radio" name="catchMode" value="math" ${this.mode === 'math' ? 'checked' : ''}> 🔢 Hứng kết quả phép tính</label>
+          <label><input type="radio" name="catchMode" value="english" ${this.mode === 'english' ? 'checked' : ''}> 🇬🇧 Hứng từ Tiếng Anh đúng</label>
+        </div>
+        <button class="btn-primary" id="btnPlayAgainCatch">🔄 Chơi lại ngay!</button>
+      `;
+      const btnAgain = document.getElementById('btnPlayAgainCatch');
+      if (btnAgain) {
+        btnAgain.addEventListener('click', () => {
+          const modeRadio = document.querySelector('input[name="catchMode"]:checked');
+          this.mode = modeRadio ? modeRadio.value : 'math';
+          this.startGame();
+        });
+      }
+    }
+
+    if (this.score >= 5) {
+      window.rewards.triggerConfetti(50);
+      window.soundSys.playFanfare();
+    }
+  }
+}
+
 // Global instances
 window.balloonGame = null;
 window.memoryGame = null;
+window.whackGame = null;
+window.catchGame = null;

@@ -65,12 +65,26 @@ class MusicApp {
         title: '🌸 Lý Cây Xanh (Dân Ca Nam Bộ)',
         notes: ['G4', 'A4', 'G4', 'E4', 'G4', 'A4', 'C5', 'A4', 'G4', 'E4', 'D4', 'E4', 'G4'],
         lyrics: ['Cây', 'xanh', 'thì', 'lá', 'cũng', 'xanh,', 'mấy', 'cây', 'chín', 'ở', 'trên', 'cành', 'vàng...']
+      },
+      {
+        id: 'duck',
+        title: '🐣 Một Con Vịt',
+        notes: ['C4', 'E4', 'G4', 'G4', 'A4', 'G4', 'F4', 'E4', 'D4', 'C4', 'E4', 'D4', 'C4'],
+        lyrics: ['Một', 'con', 'vịt', 'xòe', 'ra', 'hai', 'cái', 'cánh,', 'nó', 'kêu', 'rằng', 'quạc', 'quạc!']
+      },
+      {
+        id: 'family_love',
+        title: '❤️ Cả Nhà Thương Nhau',
+        notes: ['E4', 'G4', 'A4', 'G4', 'E4', 'E4', 'G4', 'A4', 'G4', 'F4', 'E4', 'D4', 'C4'],
+        lyrics: ['Ba', 'thương', 'con', 'vì', 'con', 'giống', 'mẹ,', 'mẹ', 'thương', 'con', 'vì', 'giống', 'ba!']
       }
     ];
 
     this.currentMode = 'free'; // 'free' or 'song'
     this.currentSongIndex = 0;
     this.songStep = 0;
+    this.demoTimers = [];
+    this.isPlayingDemo = false;
 
     this.init();
   }
@@ -120,6 +134,7 @@ class MusicApp {
     btnFree.className = `sub-btn ${this.currentMode === 'free' ? 'active' : ''}`;
     btnFree.textContent = '🎶 Gõ Đàn Tự Do';
     btnFree.addEventListener('click', () => {
+      this.stopDemoSong();
       this.currentMode = 'free';
       this.highlightActiveSongButton();
       this.updateSongGuideUI();
@@ -160,6 +175,7 @@ class MusicApp {
     if (btnReset) {
       btnReset.addEventListener('click', () => {
         window.soundSys.playPop();
+        this.stopDemoSong();
         this.songStep = 0;
         this.updateSongGuideUI();
         this.highlightNextKey();
@@ -167,7 +183,14 @@ class MusicApp {
     }
   }
 
-  hitKey(keyObj, barEl) {
+  stopDemoSong() {
+    this.demoTimers.forEach(id => clearTimeout(id));
+    this.demoTimers = [];
+    this.isPlayingDemo = false;
+    this.clearKeyHighlights();
+  }
+
+  hitKey(keyObj, barEl, isDemo = false) {
     // Sound
     window.soundSys.playXylophoneKey(keyObj.freq);
 
@@ -178,6 +201,9 @@ class MusicApp {
 
     // Float note bubble
     this.spawnMusicNoteBubble(barEl, keyObj.name);
+
+    // Skip scoring / progression when listening to demo playback
+    if (isDemo) return;
 
     // If in Song Practice Mode
     if (this.currentMode === 'song') {
@@ -228,6 +254,7 @@ class MusicApp {
   }
 
   startSongPractice(songIdx) {
+    this.stopDemoSong();
     this.currentMode = 'song';
     this.currentSongIndex = songIdx;
     this.songStep = 0;
@@ -293,33 +320,44 @@ class MusicApp {
   }
 
   playDemoSong() {
+    this.stopDemoSong();
     if (this.currentMode !== 'song') {
-      this.startSongPractice(0);
+      this.currentMode = 'song';
+      this.currentSongIndex = 0;
+      this.highlightActiveSongButton();
     }
 
     const currentSong = this.songs[this.currentSongIndex];
     this.songStep = 0;
+    this.isPlayingDemo = true;
     this.updateSongGuideUI();
     this.clearKeyHighlights();
 
-    // Auto play notes sequentially
+    // Auto play notes sequentially without awarding practice stars
     currentSong.notes.forEach((noteCode, idx) => {
-      setTimeout(() => {
+      const tid = setTimeout(() => {
+        if (!this.isPlayingDemo) return;
         const keyObj = this.keys.find(k => k.note === noteCode);
         const barEl = document.querySelector(`.xylo-bar[data-note="${noteCode}"]`);
         if (keyObj && barEl) {
-          this.hitKey(keyObj, barEl);
+          this.clearKeyHighlights();
+          barEl.classList.add('guiding-pulse');
+          this.hitKey(keyObj, barEl, true);
         }
 
         // When demo finishes, guide player
         if (idx === currentSong.notes.length - 1) {
-          setTimeout(() => {
+          const endTid = setTimeout(() => {
+            this.isPlayingDemo = false;
+            this.demoTimers = [];
             this.songStep = 0;
             this.updateSongGuideUI();
             this.highlightNextKey();
           }, 600);
+          this.demoTimers.push(endTid);
         }
       }, idx * 450);
+      this.demoTimers.push(tid);
     });
   }
 }

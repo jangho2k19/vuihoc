@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=2.6">
+  <link rel="stylesheet" href="css/style.css?v=2.7">
 </head>
 <body>
   <!-- Floating background decorations -->
@@ -128,6 +128,14 @@
         <span class="nav-icon">🧠</span>
         <span class="nav-title">Lật Thẻ Trí Nhớ</span>
       </button>
+      <button class="nav-tab" data-tab="tab-whack">
+        <span class="nav-icon">🔨</span>
+        <span class="nav-title">Đập Chuột Nhanh</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-catch">
+        <span class="nav-icon">🧺</span>
+        <span class="nav-title">Hứng Quả Vui</span>
+      </button>
       <button class="nav-tab" data-tab="tab-draw">
         <span class="nav-icon">🎨</span>
         <span class="nav-title">Bé Vẽ & Tô Màu</span>
@@ -236,8 +244,24 @@
           <div class="card-badge">Rèn trí não</div>
           <div class="card-icon-big">🐱</div>
           <h3>Lật Hình Động Vật</h3>
-          <p>Tìm các cặp con vật ngộ nghĩnh giống nhau, rèn luyện tư duy và sự tập trung!</p>
+          <p>Tìm các cặp con vật, trái cây, phương tiện giống nhau, rèn tư duy và sự tập trung!</p>
           <span class="card-cta">Thử tài ➜</span>
+        </div>
+
+        <div class="feature-card whack-card" onclick="app.switchTab('tab-whack')">
+          <div class="card-badge">Trò chơi mới</div>
+          <div class="card-icon-big">🔨</div>
+          <h3>Đập Chuột Nhanh</h3>
+          <p>Phản xạ siêu tốc đập chú chuột mang kết quả phép tính hoặc chữ cái đúng!</p>
+          <span class="card-cta">Chơi ngay ➜</span>
+        </div>
+
+        <div class="feature-card catch-card" onclick="app.switchTab('tab-catch')">
+          <div class="card-badge">Trò chơi mới</div>
+          <div class="card-icon-big">🧺</div>
+          <h3>Hứng Quả Vui</h3>
+          <p>Di chuyển giỏ mây hứng quả mang đáp án Toán học & Tiếng Anh đang rơi!</p>
+          <span class="card-cta">Chơi ngay ➜</span>
         </div>
 
         <div class="feature-card award-card" onclick="app.switchTab('tab-awards')">
@@ -272,9 +296,11 @@
           <button class="sub-btn" data-sub="math-sequence">🔢 Dãy Số & Liền Trước/Sau</button>
           <button class="sub-btn" data-sub="math-compare">⚖️ So Sánh Lớn Bé</button>
           <button class="sub-btn" data-sub="math-split">🧩 Tách - Gộp Số</button>
+          <button class="sub-btn" data-sub="math-tens">🔟 Chục & Đơn Vị</button>
           <button class="sub-btn" data-sub="math-addition">➕ Phép Cộng (10 & 20)</button>
           <button class="sub-btn" data-sub="math-subtraction">➖ Phép Trừ (10 & 20)</button>
           <button class="sub-btn" data-sub="math-shapes">📐 Hình Học & Vị Trí</button>
+          <button class="sub-btn" data-sub="math-measurement">📏 Đo Độ Dài (cm)</button>
           <button class="sub-btn" data-sub="math-clock">⏰ Xem Đồng Hồ Kim</button>
           <button class="sub-btn" data-sub="math-wordproblems">📖 Bài Toán Có Lời Văn</button>
         </div>
@@ -321,6 +347,7 @@
           <button class="sub-btn" data-sub="vn-compounds">🔤 Âm Ghép (ch, nh, th, kh...)</button>
           <button class="sub-btn" data-sub="vn-quiz">❓ Bé Chọn Chữ Đúng</button>
           <button class="sub-btn" data-sub="vn-rhyme">🧩 Bé Ghép Vần</button>
+          <button class="sub-btn" data-sub="vn-vann">🗣️ Luyện Vần (an, ong, ôi...)</button>
           <button class="sub-btn" data-sub="vn-sentence">📝 Xếp Câu Hoàn Chỉnh</button>
           <button class="sub-btn" data-sub="vn-reading">📖 Đọc Hiểu & Kể Chuyện</button>
         </div>
@@ -508,6 +535,22 @@
         </div>
       </div>
 
+      <!-- VN Luyện Vần Sub-view -->
+      <div id="sub-vn-vann" class="vn-sub-view">
+        <div class="game-board-card">
+          <div class="game-header-bar">
+            <div class="game-info">
+              <span class="badge-level">Luyện Vần Lớp 1 (an, ong, ôi...)</span>
+              <span class="badge-score">Điểm: <strong id="vnVannScore">0</strong></span>
+            </div>
+            <button class="small-pill-btn" id="btnVnVannNew">🔄 Câu tiếp theo</button>
+          </div>
+          <div class="question-display-area" id="vnVannQuestionArea"></div>
+          <div class="answers-area" id="vnVannAnswersArea"></div>
+          <div class="feedback-box" id="vnVannFeedbackBox"></div>
+        </div>
+      </div>
+
       <!-- VN Sentence Building Sub-view -->
       <div id="sub-vn-sentence" class="vn-sub-view">
         <div class="game-board-card">
@@ -611,6 +654,9 @@
           <button class="sub-btn" data-theme="family">👨‍👩‍👧 Gia Đình (Family)</button>
           <button class="sub-btn" data-theme="school">✏️ Đồ Dùng Học Tập (School)</button>
           <button class="sub-btn" data-theme="toys">🧸 Đồ Chơi (Toys)</button>
+          <button class="sub-btn" data-theme="weather">☀️ Thời Tiết (Weather)</button>
+          <button class="sub-btn" data-theme="vehicles">🚗 Phương Tiện (Vehicles)</button>
+          <button class="sub-btn" data-theme="nature">🌿 Thiên Nhiên (Nature)</button>
         </div>
 
         <div class="mode-switch-bar">
@@ -657,6 +703,8 @@
           <button class="sub-btn" data-topic="weather">☀️ Thời Tiết & Bốn Mùa</button>
           <button class="sub-btn" data-topic="safety">🚦 Kỹ Năng An Toàn</button>
           <button class="sub-btn" data-topic="ethics">🙏 Đạo Đức & Kỹ Năng Sống</button>
+          <button class="sub-btn" data-topic="community">🏙️ Nghề Nghiệp Quanh Em</button>
+          <button class="sub-btn" data-topic="earth_sky">🌍 Trái Đất & Bầu Trời</button>
         </div>
 
         <div class="mode-switch-bar">
@@ -763,6 +811,7 @@
             <div class="mode-select">
               <label><input type="radio" name="balloonMode" value="numbers" checked> Học Đếm Số (1 - 10)</label>
               <label><input type="radio" name="balloonMode" value="letters"> Bảng Chữ Cái (A - Z)</label>
+              <label><input type="radio" name="balloonMode" value="math"> Phép Cộng Nhanh (1 - 10)</label>
             </div>
             <button class="btn-primary" id="btnStartBalloonGame">▶️ Bắt Đầu Chơi Ngay!</button>
           </div>
@@ -790,9 +839,132 @@
         </div>
       </div>
 
+      <div class="memory-controls-bar">
+        <label>Chủ đề:
+          <select id="memoryThemeSelect" class="template-select">
+            <option value="animals">🐾 Động vật</option>
+            <option value="fruits">🍎 Trái cây</option>
+            <option value="vehicles">🚗 Phương tiện</option>
+          </select>
+        </label>
+        <label>Độ khó:
+          <select id="memoryPairsSelect" class="template-select">
+            <option value="6">Dễ (6 cặp)</option>
+            <option value="8">Thử thách (8 cặp)</option>
+          </select>
+        </label>
+      </div>
+
       <div class="memory-grid-wrapper">
         <div class="memory-grid" id="memoryGrid">
           <!-- Cards populated by js/games.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 8b: ĐẬP CHUỘT NHANH ================= -->
+    <section id="tab-whack" class="tab-pane">
+      <div class="section-hero whack-hero">
+        <div class="hero-text">
+          <h2>🔨 Đập Chuột Thông Minh</h2>
+          <p>Chú chuột tinh nghịch nhô lên! Bé hãy nhanh tay đập đúng chú chuột mang đáp án yêu cầu nhé!</p>
+        </div>
+        <div class="game-score-board">
+          <div class="stat-box">
+            <span class="stat-label">🎯 Điểm:</span>
+            <span class="stat-val" id="whackScore">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">⏳ Thời gian:</span>
+            <span class="stat-val" id="whackTimer">45s</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">❤️ Mạng:</span>
+            <span class="stat-val" id="whackLives">❤️❤️❤️</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="whack-game-container">
+        <div class="balloon-target-banner">
+          <span>Yêu cầu: Đập chú chuột mang: </span>
+          <strong class="target-symbol" id="whackTargetText">2 + 3 = ?</strong>
+          <button class="small-pill-btn" id="btnWhackSpeak" title="Nghe lại yêu cầu">🔊</button>
+        </div>
+
+        <div class="whack-board-wrap">
+          <div class="whack-grid" id="whackGrid">
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+            <div class="mole-hole"><div class="mole-character"><span class="mole-sign">?</span><span class="mole-emoji">🐹</span></div><div class="mole-dirt"></div></div>
+          </div>
+
+          <div class="game-start-overlay" id="whackStartOverlay">
+            <h3>Sẵn sàng đập chuột chưa bé ơi? 🔨</h3>
+            <p>Chọn chế độ và bấm Bắt đầu để thi đua phản xạ nhé!</p>
+            <div class="mode-select">
+              <label><input type="radio" name="whackMode" value="math" checked> ➕ Tính nhẩm nhanh (1 - 10)</label>
+              <label><input type="radio" name="whackMode" value="letters"> 🔤 Tìm chữ cái (A - Y)</label>
+            </div>
+            <button class="btn-primary" id="btnStartWhackGame">▶️ Bắt Đầu Chơi Ngay!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 8c: HỨNG QUẢ VUI ================= -->
+    <section id="tab-catch" class="tab-pane">
+      <div class="section-hero catch-hero">
+        <div class="hero-text">
+          <h2>🧺 Hứng Quả Thông Minh</h2>
+          <p>Trượt giỏ mây hoặc bấm phím mũi tên trái/phải để hứng đúng quả mang đáp án nhé!</p>
+        </div>
+        <div class="game-score-board">
+          <div class="stat-box">
+            <span class="stat-label">🎯 Điểm:</span>
+            <span class="stat-val" id="catchScore">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">⏳ Thời gian:</span>
+            <span class="stat-val" id="catchTimer">45s</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">❤️ Mạng:</span>
+            <span class="stat-val" id="catchLives">❤️❤️❤️</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="catch-game-container">
+        <div class="balloon-target-banner">
+          <span>Yêu cầu: Hứng quả mang: </span>
+          <strong class="target-symbol" id="catchTargetText">3 + 2 = ?</strong>
+          <button class="small-pill-btn" id="btnCatchSpeak" title="Nghe lại yêu cầu">🔊</button>
+        </div>
+
+        <div class="catch-stage" id="catchStage">
+          <div class="catch-basket" id="catchBasket">🧺</div>
+
+          <div class="game-start-overlay" id="catchStartOverlay">
+            <h3>Bé đã sẵn sàng hứng quả chưa? 🧺</h3>
+            <p>Kéo ngón tay / chuột hoặc bấm nút Trái / Phải bên dưới để điều khiển giỏ nha!</p>
+            <div class="mode-select">
+              <label><input type="radio" name="catchMode" value="math" checked> 🔢 Hứng kết quả phép tính</label>
+              <label><input type="radio" name="catchMode" value="english"> 🇬🇧 Hứng từ Tiếng Anh đúng</label>
+            </div>
+            <button class="btn-primary" id="btnStartCatchGame">▶️ Bắt Đầu Chơi Ngay!</button>
+          </div>
+        </div>
+
+        <div class="catch-controls-mobile">
+          <button class="btn-secondary catch-arrow-btn" id="btnCatchLeft">⬅️ Sang Trái</button>
+          <button class="btn-secondary catch-arrow-btn" id="btnCatchRight">Sang Phải ➡️</button>
         </div>
       </div>
     </section>
@@ -1070,7 +1242,7 @@
             </div>
             <p class="voice-desc">Giọng cô giáo Hà Nội dịu dàng, phát âm chuẩn phổ thông, ngữ âm sư phạm rành mạch, rất dễ nghe và truyền cảm hứng cho bé lớp 1.</p>
             <div class="voice-actions">
-              <button class="btn-voice-preview" data-voice-id="vi-VN-HoaiMyNeural" onclick="window.soundSys.previewVoice('vi-VN-HoaiMyNeural');">▶️ Nghe Cô Chào</button>
+              <button class="btn-voice-preview" data-voice-id="vi-VN-HoaiMyNeural">▶️ Nghe Cô Chào</button>
               <button class="btn-select-voice active" data-voice-id="vi-VN-HoaiMyNeural">✓ Đang Dùng</button>
             </div>
           </div>
@@ -1093,16 +1265,16 @@
   </div>
 
   <!-- Scripts with cache busting -->
-  <script src="js/audio_manifest.js?v=2.6"></script>
-  <script src="js/audio.js?v=2.6"></script>
-  <script src="js/rewards.js?v=2.6"></script>
-  <script src="js/math.js?v=2.6"></script>
-  <script src="js/vietnamese.js?v=2.6"></script>
-  <script src="js/english.js?v=2.6"></script>
-  <script src="js/science.js?v=2.6"></script>
-  <script src="js/music.js?v=2.4"></script>
-  <script src="js/games.js?v=2.4"></script>
-  <script src="js/draw.js?v=2.4"></script>
-  <script src="js/app.js?v=2.4"></script>
+  <script src="js/audio_manifest.js?v=2.7"></script>
+  <script src="js/audio.js?v=2.7"></script>
+  <script src="js/rewards.js?v=2.7"></script>
+  <script src="js/math.js?v=2.7"></script>
+  <script src="js/vietnamese.js?v=2.7"></script>
+  <script src="js/english.js?v=2.7"></script>
+  <script src="js/science.js?v=2.7"></script>
+  <script src="js/music.js?v=2.7"></script>
+  <script src="js/games.js?v=2.7"></script>
+  <script src="js/draw.js?v=2.7"></script>
+  <script src="js/app.js?v=2.7"></script>
 </body>
 </html>

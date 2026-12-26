@@ -115,9 +115,41 @@ class ScienceApp {
           { q: 'Khi trên xe buýt chỉ còn một chỗ ngồi, bé nên làm gì với bà cụ đứng cạnh?', icon: '🚌', choices: ['Nhường ghế cho bà và đứng một lúc', 'Ngồi yên và giả vờ không thấy', 'Nói "con ngồi trước bà ngồi sau"', 'Bảo bà đứng xa ra'], ans: 'Nhường ghế cho bà và đứng một lúc', exp: 'Nhường ghế cho người lớn tuổi là cử chỉ đẹp mà thầy cô và bố mẹ rất tự hào!' },
           { q: 'Bé nhìn thấy bạn đánh rơi một cái bút và không biết. Bé nên làm gì?', icon: '✏️', choices: ['Nhặt lên và trả lại cho bạn ngay', 'Nhặt lên và cất vào túi mình', 'Bỏ qua và đi tiếp', 'Nhặt lên và vứt đi'], ans: 'Nhặt lên và trả lại cho bạn ngay', exp: 'Trả lại đồ của bạn thể hiện bé thật thà và có tấm lòng tốt bụng!' }
         ]
+      },
+      community: {
+        title: 'Nghề Nghiệp Quanh Em',
+        lessons: [
+          { name: 'Cô Giáo & Thầy Giáo', icon: '👩‍🏫', desc: 'Thầy cô dạy bé đọc chữ, làm toán, hát hay và trở thành con ngoan trò giỏi!', tip: 'Bé nhớ lắng nghe thầy cô giảng bài và chào hỏi lễ phép nhé!' },
+          { name: 'Bác Sĩ & Y Tá', icon: '👩‍⚕️', desc: 'Bác sĩ khám bệnh, chăm sóc giúp mọi người luôn khỏe mạnh và mau khỏi ốm!', tip: 'Không sợ đi khám bệnh, nhớ uống thuốc đúng giờ theo lời bác sĩ dặn nha!' },
+          { name: 'Chú Bộ Đội & Công An', icon: '👮', desc: 'Các chú ngày đêm bảo vệ bình yên cho đất nước và giữ trật tự trên đường phố!', tip: 'Luôn kính trọng và cảm ơn các chú vì đã bảo vệ chúng mình!' },
+          { name: 'Chú Lính Cứu Hỏa', icon: '👨‍🚒', desc: 'Chú lính cứu hỏa dũng cảm dập tắt đám cháy và cứu giúp người gặp nguy hiểm!', tip: 'Không nghịch lửa, bật lửa hay diêm để phòng tránh hỏa hoạn nha bé!' },
+          { name: 'Bác Nông Dân', icon: '👨‍🌾', desc: 'Bác nông dân cày cấy, trồng lúa gạo và rau củ quả tươi ngon nuôi sống mọi người!', tip: 'Bé ăn hết cơm, không bỏ thừa thức ăn để trân trọng công sức của bác nông dân!' }
+        ],
+        quizQuestions: [
+          { q: 'Ai là người dạy bé học đọc, học viết và làm toán ở trường mỗi ngày?', icon: '👩‍🏫', choices: ['Thầy giáo và cô giáo', 'Bác tài xế', 'Chú thợ mộc', 'Bác thợ điện'], ans: 'Thầy giáo và cô giáo', exp: 'Thầy cô giáo dạy dỗ chúng mình trở thành người giỏi giang và ngoan ngoãn!' },
+          { q: 'Khi bé bị ốm sốt, ai sẽ là người khám bệnh và kê thuốc giúp bé mau khỏe?', icon: '🩺', choices: ['Bác sĩ', 'Chú lính cứu hỏa', 'Họa sĩ', 'Ca sĩ'], ans: 'Bác sĩ', exp: 'Bác sĩ luôn tận tình khám chữa bệnh để mọi người khỏe mạnh!' },
+          { q: 'Hạt gạo trắng dẻo trong bát cơm hàng ngày do ai vất vả làm ra?', icon: '🌾', choices: ['Bác nông dân', 'Chú phi công', 'Bác thợ may', 'Chú thủy thủ'], ans: 'Bác nông dân', exp: 'Bác nông dân một nắng hai sương trồng lúa tạo ra hạt gạo thơm ngon!' },
+          { q: 'Nghề nghiệp nào giúp dập tắt đám cháy và bảo vệ mọi người khỏi lửa?', icon: '🚒', choices: ['Chú lính cứu hỏa', 'Đầu bếp', 'Nhà báo', 'Thợ làm bánh'], ans: 'Chú lính cứu hỏa', exp: 'Chú lính cứu hỏa rất dũng cảm khi lao vào dập lửa cứu người!' }
+        ]
+      },
+      earth_sky: {
+        title: 'Trái Đất & Bầu Trời',
+        lessons: [
+          { name: 'Mặt Trời Buổi Sáng', icon: '☀️', desc: 'Mặt Trời tỏa ra ánh sáng và hơi ấm giúp cây cối lớn lên, muôn loài khỏe mạnh!', tip: 'Ban ngày có Mặt Trời chiếu sáng rực rỡ giúp bé nhìn rõ mọi vật!' },
+          { name: 'Mặt Trăng & Ngôi Sao', icon: '🌙', desc: 'Ban đêm Mặt Trăng dịu hiền và hàng ngàn ngôi sao lấp lánh trên bầu trời tối!', tip: 'Buổi tối bé nhớ đi ngủ sớm để sáng mai dậy thật tươi tỉnh nhé!' },
+          { name: 'Hành Tinh Xanh Trái Đất', icon: '🌍', desc: 'Trái Đất là ngôi nhà chung của con người, cây cối và các loài động vật!', tip: 'Bỏ rác đúng nơi quy định và tiết kiệm nước để bảo vệ Trái Đất xanh sạch!' },
+          { name: 'Ngày Và Đêm', icon: '🌗', desc: 'Trái Đất quay quanh mình tạo nên ban ngày để học tập, ban đêm để nghỉ ngơi!', tip: 'Sắp xếp thời gian học và ngủ đều đặn mỗi ngày nha bé!' }
+        ],
+        quizQuestions: [
+          { q: 'Vào ban ngày, thứ gì trên bầu trời tỏa ánh sáng và hơi ấm cho chúng ta?', icon: '☀️', choices: ['Mặt Trời', 'Mặt Trăng', 'Bóng đèn đường', 'Ngôi sao băng'], ans: 'Mặt Trời', exp: 'Mặt Trời chiếu sáng và sưởi ấm cho toàn bộ Trái Đất vào ban ngày!' },
+          { q: 'Khi bầu trời chuyển sang ban đêm, bé thường thấy gì lấp lánh trên cao?', icon: '🌌', choices: ['Mặt Trăng và các ngôi sao', 'Cầu vồng rực rỡ', 'Ông Mặt Trời', 'Đám mây nắng'], ans: 'Mặt Trăng và các ngôi sao', exp: 'Ban đêm bầu trời dịu mát với ánh trăng sáng và muôn ngàn ngôi sao!' },
+          { q: 'Để bảo vệ Trái Đất luôn xanh, sạch, đẹp, bé nên làm gì mỗi ngày?', icon: '♻️', choices: ['Bỏ rác đúng nơi quy định, tiết kiệm nước', 'Vứt rác bừa bãi ra đường', 'Bẻ cành hái hoa nơi công cộng', 'Để vòi nước chảy suốt ngày'], ans: 'Bỏ rác đúng nơi quy định, tiết kiệm nước', exp: 'Mỗi việc làm nhỏ giúp ngôi nhà chung Trái Đất thêm xanh tươi!' },
+          { q: 'Ban đêm là thời gian thích hợp nhất để bé làm gì giúp cơ thể khỏe mạnh?', icon: '😴', choices: ['Ngủ ngon đủ giấc', 'Chạy nhảy ngoài đường', 'Xem ti vi thật khuya', 'Ăn nhiều kẹo ngọt'], ans: 'Ngủ ngon đủ giấc', exp: 'Ngủ sớm và đủ giấc giúp bé cao lớn và học bài thật tốt vào ngày hôm sau!' }
+        ]
       }
     };
 
+    this.lastQuizQ = null;
     this.initElements();
     this.attachEvents();
     this.renderLessons();
@@ -229,7 +261,10 @@ class ScienceApp {
 
     const currentData = this.topicsData[this.currentTopic] || this.topicsData.body;
     const questions = currentData.quizQuestions;
-    const qItem = questions[Math.floor(Math.random() * questions.length)];
+    let pool = questions.filter(item => item.q !== this.lastQuizQ);
+    if (pool.length === 0) pool = questions;
+    const qItem = pool[Math.floor(Math.random() * pool.length)];
+    this.lastQuizQ = qItem.q;
 
     this.currentQuestion = qItem;
 
